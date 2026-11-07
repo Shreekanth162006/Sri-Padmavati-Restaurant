@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    background-color: #FAF6EE;
+    color: #2D3748;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-royal {
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Custom scrollbar for menu horizontal pills & drawers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gold shimmer & ornamental accents */
+.royal-border {
+  border: 1px solid rgba(216, 198, 160, 0.45);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #8C6D3B 0%, #C5A059 50%, #8C6D3B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-metallic {
+  background: linear-gradient(135deg, #E6D2A9 0%, #D8C6A0 50%, #C5A059 100%);
+}
+
+.bg-royal-green {
+  background: linear-gradient(135deg, #405B45 0%, #2A3E2E 100%);
+}
+
+/* App touch feedback */
+.active-press {
+  transition: transform 0.12s ease;
+}
+.active-press:active {
+  transform: scale(0.96);
+}
