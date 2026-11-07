@@ -19,10 +19,10 @@ export default function About() {
     <div className="space-y-16 sm:space-y-20 pb-16">
       
       {/* Hero Banner */}
-      <section className="relative bg-spr-sand/40 py-16 sm:py-24 border-b border-spr-gold/30">
+      <section className="relative bg-spr-sand/40 py-16 sm:py-24 border-b border-emerald-500/30">
         <div className="max-w-4xl mx-auto px-4 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-spr-gold shadow-xs text-xs font-semibold text-spr-green-forest uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-spr-gold-royal" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-xs font-extrabold text-emerald-900 uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             <span>Our Sacred Heritage</span>
           </div>
 
@@ -31,43 +31,43 @@ export default function About() {
           </h1>
 
           <p className="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
-            Born at the foothills of Mount Arunachala in Thiruvannamalai, we unite the sanctity of temple prasadam with the refined elegance of a royal vegetarian dining court.
+            Born at the footsteps of Mount Arunachala in Thiruvannamalai, we unite the sanctity of temple prasadam with the refined elegance of a royal vegetarian dining court.
           </p>
         </div>
       </section>
 
-      {/* Origin Story */}
+      {/* Origin Story with Temple Image */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           
           <div className="space-y-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-spr-gold-royal">
+            <span className="text-xs font-black uppercase tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300">
               Rooted in Arunachala
             </span>
             <h2 className="font-royal text-3xl sm:text-4xl font-bold text-stone-900 leading-snug">
               A Dining Sanctuary in the Spiritual Capital
             </h2>
-            <p className="text-sm text-stone-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed font-medium">
               Thiruvannamalai has for centuries welcomed seekers, saints, and devotees from every corner of India and the world. When circumambulating Mount Arunachala (Girivalam) or taking darshan at the ancient Arunachaleswara Temple, pure, nourishing food is essential.
             </p>
-            <p className="text-sm text-stone-600 leading-relaxed">
+            <p className="text-sm text-stone-600 leading-relaxed font-medium">
               Sri Padmavati Restaurant (SPR) was created to bridge a vital need: a pristine, light-themed, air-conditioned royal dining experience where hospitality is treated as divine service (Atithi Devo Bhava).
             </p>
-            <div className="p-4 rounded-2xl bg-spr-sand/50 border border-spr-gold/40 text-xs text-stone-700 italic space-y-1">
-              <p className="font-semibold text-spr-green-forest">"Food prepared with pure intention nurtures both body and spirit."</p>
-              <p className="text-[11px] text-stone-500">— Founder's Culinary Philosophy</p>
+            <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-300 text-xs text-stone-700 italic space-y-1">
+              <p className="font-bold text-emerald-950">"Food prepared with pure intention nurtures both body and spirit."</p>
+              <p className="text-[11px] text-emerald-800 font-semibold">— Founder's Culinary Philosophy</p>
             </div>
           </div>
 
           <div className="relative">
             <img
-              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
-              alt="Sri Padmavati Restaurant Ambience"
-              className="rounded-3xl shadow-royal-lg object-cover w-full h-80 sm:h-96 border-2 border-spr-gold/40"
+              src="/temple.jpg"
+              alt="Sri Arunachaleswara Temple Thiruvannamalai"
+              className="rounded-3xl shadow-royal-lg object-cover w-full h-80 sm:h-96 border-2 border-emerald-500/40"
             />
-            <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-spr-gold/40 max-w-xs">
-              <p className="font-royal text-base font-bold text-spr-green-dark">Light Beach Sand & Gold</p>
-              <p className="text-[11px] text-stone-500">Carefully designed interiors to avoid gloomy dark dining spaces.</p>
+            <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border-2 border-emerald-400 max-w-xs">
+              <p className="font-royal text-base font-bold text-spr-green-dark">Arunachaleswara Temple</p>
+              <p className="text-[11px] text-stone-500">Only 350m from East Raja Gopuram, Thiruvannamalai.</p>
             </div>
           </div>
 
@@ -78,7 +78,7 @@ export default function About() {
       <section className="bg-white py-14 border-y border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-spr-gold-royal">
+            <span className="text-xs font-black uppercase tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-300">
               Uncompromising Standards
             </span>
             <h2 className="font-royal text-3xl font-bold text-stone-900">
@@ -87,7 +87,7 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-3xl bg-spr-sand/30 border border-spr-gold/30 space-y-3">
+            <div className="p-6 rounded-3xl bg-spr-sand/30 border border-emerald-300 space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center">
                 <Award className="w-6 h-6 text-amber-700" />
               </div>
@@ -97,7 +97,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-spr-sand/30 border border-spr-gold/30 space-y-3">
+            <div className="p-6 rounded-3xl bg-spr-sand/30 border border-emerald-300 space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
                 <Leaf className="w-6 h-6 text-emerald-700" />
               </div>
@@ -107,7 +107,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-spr-sand/30 border border-spr-gold/30 space-y-3">
+            <div className="p-6 rounded-3xl bg-spr-sand/30 border border-emerald-300 space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6 text-sky-700" />
               </div>
@@ -117,9 +117,9 @@ export default function About() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-spr-sand/30 border border-spr-gold/30 space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-spr-sand text-spr-green-forest flex items-center justify-center">
-                <Heart className="w-6 h-6 text-spr-green-forest" />
+            <div className="p-6 rounded-3xl bg-spr-sand/30 border border-emerald-300 space-y-3">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-spr-green-forest flex items-center justify-center">
+                <Heart className="w-6 h-6 text-emerald-700" />
               </div>
               <h3 className="font-royal text-lg font-bold text-stone-900">Royal Warmth</h3>
               <p className="text-xs text-stone-600 leading-relaxed">
@@ -132,31 +132,31 @@ export default function About() {
 
       {/* Clean Kitchen & Hospitality Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#1C2820] text-spr-sand rounded-3xl p-8 sm:p-12 border-2 border-spr-gold">
+        <div className="bg-[#1C2820] text-spr-sand rounded-3xl p-8 sm:p-12 border-2 border-emerald-500">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             
             <div className="space-y-4">
-              <span className="text-xs font-bold uppercase tracking-widest text-spr-gold">
+              <span className="text-xs font-bold uppercase tracking-widest text-emerald-300">
                 Inside Sri Padmavati Kitchens
               </span>
               <h2 className="font-royal text-3xl font-bold text-white">
                 Freshly Ground Daily, Never Pre-Packaged
               </h2>
-              <p className="text-xs sm:text-sm text-spr-sand/80 leading-relaxed">
+              <p className="text-xs sm:text-sm text-spr-sand/90 leading-relaxed">
                 We believe the true soul of South Indian cuisine lies in the grinding stone. Every morning at 4:30 AM, our chefs grind fresh coconut chutneys, roasted coriander sambar pastes, and slow-fermented dosa batters to deliver crispness without artificial soda.
               </p>
               
               <div className="space-y-2 pt-2 text-xs text-spr-sand/90">
                 <p className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-spr-gold" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Cold-pressed gingelly oil for authentic temple tamarind rice (Puliyodarai)</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-spr-gold" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Fresh daily farm milk for frothy, authentic degree filter coffee</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-spr-gold" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span>Banana-leaf dine-in service available for traditional feasts</span>
                 </p>
               </div>
@@ -164,7 +164,7 @@ export default function About() {
               <div className="pt-4 flex items-center gap-3">
                 <Link
                   to="/order"
-                  className="px-6 py-3 bg-spr-sand hover:bg-spr-cream text-spr-green-forest rounded-xl font-bold text-xs shadow-md transition-all"
+                  className="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-stone-950 rounded-xl font-extrabold text-xs shadow-md transition-all"
                 >
                   Taste the Difference - Order Now
                 </Link>

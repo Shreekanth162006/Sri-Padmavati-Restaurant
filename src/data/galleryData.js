@@ -9,6 +9,22 @@ export const GALLERY_CATEGORIES = [
 export const GALLERY_ITEMS = [
   {
     id: 1,
+    title: 'Sri Arunachaleswara Temple - Thiruvannamalai',
+    category: 'girivalam',
+    description: 'The sacred East Raja Gopuram of Arunachaleswara Temple, located only 350 meters from Sri Padmavati Restaurant.',
+    image: '/temple.jpg',
+    tag: 'Sacred Temple'
+  },
+  {
+    id: 2,
+    title: 'Sri Padmavati Pure Veg Royal Feast',
+    category: 'food',
+    description: 'Authentic 100% pure vegetarian culinary feast prepared with certified pure cow ghee.',
+    image: '/ad-banner.png',
+    tag: 'Pure Veg Feast'
+  },
+  {
+    id: 3,
     title: 'Royal Dining Hall with Sand & Gold Accents',
     category: 'ambience',
     description: 'Spacious, air-conditioned royal dining hall designed with beach sand aesthetics and warm temple lighting.',
@@ -16,28 +32,12 @@ export const GALLERY_ITEMS = [
     tag: 'Ambience'
   },
   {
-    id: 2,
-    title: 'Sri Padmavati Maharaja Royal Thali',
-    category: 'food',
-    description: 'Grand vegetarian thali prepared with authentic South Indian recipes and pure ghee.',
-    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=1200&q=80',
-    tag: 'Signature'
-  },
-  {
-    id: 3,
+    id: 4,
     title: 'Golden Crispy Ghee Roast Dosa',
     category: 'food',
     description: 'Freshly cast golden cone dosa with three traditional chutneys and temple sambar.',
     image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1200&q=80',
     tag: 'Bestseller'
-  },
-  {
-    id: 4,
-    title: 'Arunachaleswara Temple Foothills',
-    category: 'girivalam',
-    description: 'The sacred hill of Arunachala, the spiritual inspiration behind Sri Padmavati Restaurant.',
-    image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80',
-    tag: 'Heritage'
   },
   {
     id: 5,

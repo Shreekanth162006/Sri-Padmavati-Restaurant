@@ -13,12 +13,13 @@ import {
   Phone, 
   Moon, 
   Coffee, 
-  Award,
-  ChevronRight,
-  Flame,
-  CheckCircle2,
-  Leaf
+  Award, 
+  ChevronRight, 
+  Flame, 
+  CheckCircle2, 
+  Leaf 
 } from 'lucide-react';
+import BannerSlider from '../components/BannerSlider';
 import { MENU_ITEMS } from '../data/menuData';
 import { REVIEWS_LIST, REVIEWS_STATS } from '../data/reviewsData';
 import { useCart } from '../context/CartContext';
@@ -31,20 +32,23 @@ export default function Home() {
   const signatureDishes = MENU_ITEMS.filter(item => item.isChefSpecial || item.isBestseller).slice(0, 6);
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-12">
+    <div className="space-y-12 sm:space-y-20 pb-16">
       
-      {/* SECTION 1: ROYAL HERO SECTION WITH CLEAR VISIBLE TEMPLE & LUSH VEG THEME */}
-      <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-6 pb-14 sm:pb-20">
+      {/* BANNER PANEL SLIDER BELOW THE MENU BAR */}
+      <BannerSlider />
+
+      {/* SECTION 1: ROYAL HERO SECTION WITH USER'S TEMPLE IMAGE & LUSH VEG THEME */}
+      <section className="relative min-h-[85vh] sm:min-h-[88vh] flex items-center justify-center overflow-hidden pt-4 pb-12 sm:pb-20">
         
-        {/* Crystal Clear Temple Background (Vivid & Distinct, No heavy blur) */}
+        {/* Crystal Clear Temple Background Using User's Exact Pasted Image */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=2200&q=85"
-            alt="Arunachaleswara Temple Raja Gopuram Thiruvannamalai"
+            src="/temple.jpg"
+            alt="Arunachaleswara Temple Thiruvannamalai"
             className="w-full h-full object-cover object-center filter contrast-105 brightness-95"
           />
-          {/* Subtle light vignette so temple architecture stays prominently visible */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-black/35 to-black/50" />
+          {/* Subtle light vignette so temple architecture remains prominently visible */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-black/40 to-black/55" />
         </div>
 
         {/* Hero Content Container */}
@@ -59,13 +63,13 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-900 shadow-xs">
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></div>
-                  <span className="text-xs font-extrabold tracking-wider uppercase">
+                  <span className="text-xs font-black tracking-wider uppercase">
                     100% Pure Sattvic Veg
                   </span>
                 </div>
 
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-spr-sand border border-spr-gold text-stone-800 shadow-xs">
-                  <MapPin className="w-3.5 h-3.5 text-spr-green-forest" />
+                  <MapPin className="w-3.5 h-3.5 text-emerald-700" />
                   <span className="text-xs font-bold">
                     350m from Arunachaleswara Raja Gopuram
                   </span>
@@ -77,14 +81,14 @@ export default function Home() {
                 <h1 className="font-royal text-3xl sm:text-5xl md:text-6xl font-extrabold text-stone-900 tracking-tight leading-[1.15]">
                   Sri Padmavati <span className="text-spr-green-forest block sm:inline">Restaurant</span>
                 </h1>
-                <p className="font-royal italic text-lg sm:text-2xl text-amber-900 font-semibold">
+                <p className="font-royal italic text-lg sm:text-2xl text-amber-900 font-bold">
                   A Royal Taste of Vegetarian Tradition
                 </p>
               </div>
 
               {/* Supporting Text */}
-              <p className="text-sm sm:text-base text-stone-700 leading-relaxed max-w-2xl">
-                Experience authentic South Indian pure vegetarian dining in the sacred presence of Mount Arunachala. Crispy golden ghee roast dosas, fragrant maharaja thalis, and temple prasadam cooked with pure cow ghee.
+              <p className="text-sm sm:text-base text-stone-700 leading-relaxed max-w-2xl font-medium">
+                Experience authentic South Indian pure vegetarian dining in the sacred spiritual heart of Thiruvannamalai. Crispy golden ghee roast dosas, fragrant maharaja thalis, and temple prasadam cooked with pure cow ghee.
               </p>
 
               {/* Action Buttons */}
@@ -114,8 +118,8 @@ export default function Home() {
                     <Leaf className="w-4 h-4 text-emerald-700" />
                   </div>
                   <div>
-                    <p className="text-xs font-extrabold text-emerald-950">100% Veg</p>
-                    <p className="text-[10px] text-stone-500">Pure Cow Ghee</p>
+                    <p className="text-xs font-black text-emerald-950">100% Veg</p>
+                    <p className="text-[10px] text-stone-500 font-semibold">Pure Cow Ghee</p>
                   </div>
                 </div>
 
@@ -124,8 +128,8 @@ export default function Home() {
                     <Award className="w-4 h-4 text-amber-700" />
                   </div>
                   <div>
-                    <p className="text-xs font-extrabold text-stone-900">Jain Options</p>
-                    <p className="text-[10px] text-stone-500">No Onion, No Garlic</p>
+                    <p className="text-xs font-black text-stone-900">Jain Options</p>
+                    <p className="text-[10px] text-stone-500 font-semibold">No Onion, No Garlic</p>
                   </div>
                 </div>
 
@@ -134,8 +138,8 @@ export default function Home() {
                     <Star className="w-4 h-4 fill-emerald-600 text-emerald-600" />
                   </div>
                   <div>
-                    <p className="text-xs font-extrabold text-stone-900">4.8★ Rating</p>
-                    <p className="text-[10px] text-stone-500">2,450+ Pilgrims</p>
+                    <p className="text-xs font-black text-stone-900">4.8★ Rating</p>
+                    <p className="text-[10px] text-stone-500 font-semibold">2,450+ Pilgrims</p>
                   </div>
                 </div>
 
@@ -144,46 +148,46 @@ export default function Home() {
                     <Clock className="w-4 h-4 text-emerald-700" />
                   </div>
                   <div>
-                    <p className="text-xs font-extrabold text-stone-900">Open 7 Days</p>
-                    <p className="text-[10px] text-stone-500">6:30 AM - 10:30 PM</p>
+                    <p className="text-xs font-black text-stone-900">Open 7 Days</p>
+                    <p className="text-[10px] text-stone-500 font-semibold">6:30 AM - 10:30 PM</p>
                   </div>
                 </div>
               </div>
 
             </div>
 
-            {/* Right Card: Dedicated Temple Landmark Showcase Badge */}
+            {/* Right Card: Dedicated Temple Landmark Showcase Badge with User's Temple Photo */}
             <div className="lg:col-span-4 bg-white/95 backdrop-blur-md rounded-3xl p-5 border-2 border-emerald-600/40 shadow-2xl space-y-3.5">
               
-              <div className="relative rounded-2xl overflow-hidden border border-emerald-300 shadow-md h-48 bg-stone-900 group">
+              <div className="relative rounded-2xl overflow-hidden border-2 border-emerald-300 shadow-md h-52 bg-stone-900 group">
                 <img
-                  src="https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=800&q=80"
-                  alt="Arunachaleswarar Temple Gopuram Detail"
+                  src="/temple.jpg"
+                  alt="Arunachaleswarar Temple View"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute top-2.5 left-2.5 bg-emerald-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                <div className="absolute top-2.5 left-2.5 bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                   <MapPin className="w-3 h-3 text-amber-300" />
-                  <span>Arunachaleswara Gopuram</span>
+                  <span>Arunachaleswara Temple</span>
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-extrabold text-emerald-900">Temple City Dining</span>
+                  <span className="font-extrabold text-emerald-900">Temple City Landmark</span>
                   <span className="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">350m Away</span>
                 </div>
                 <h4 className="font-royal text-base font-bold text-stone-900 mt-1">
                   Arunachaleswara Sacred Landmark
                 </h4>
                 <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
-                  Located steps away from the historic East Raja Gopuram, Sri Padmavati offers the ideal sanctuary to break your fast or enjoy a royal family feast.
+                  Located steps away from the historic Raja Gopuram, Sri Padmavati offers the ideal sanctuary to break your fast or enjoy a royal family feast.
                 </p>
               </div>
 
               <div className="pt-1 flex flex-col gap-2">
                 <button
                   onClick={() => setIsTableModalOpen(true)}
-                  className="w-full py-2.5 rounded-xl bg-spr-green-forest hover:bg-spr-green-dark text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                  className="w-full py-2.5 rounded-xl bg-spr-green-forest hover:bg-spr-green-dark text-white text-xs font-extrabold transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <MapPin className="w-3.5 h-3.5 text-spr-sand" />
                   <span>Reserve Table Near Temple</span>
@@ -212,7 +216,7 @@ export default function Home() {
                 Welcome to Sri Padmavati Restaurant
               </h2>
 
-              <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-medium">
                 In the holy town of Thiruvannamalai, pure vegetarian dining is treated as a sacred offering. Sri Padmavati Restaurant brings royal, light, and pristine dining to pilgrims, travelers, and local families.
               </p>
 
@@ -280,7 +284,7 @@ export default function Home() {
                     className="rounded-2xl shadow-md object-cover h-36 sm:h-44 w-full border-2 border-emerald-200"
                   />
                   <img
-                    src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=600&q=80"
+                    src="/temple.jpg"
                     alt="Temple Devotee Ambience"
                     className="rounded-2xl shadow-md object-cover h-44 sm:h-56 w-full border-2 border-emerald-200"
                   />
@@ -295,7 +299,7 @@ export default function Home() {
                   </div>
                   <p className="font-royal text-lg font-extrabold text-emerald-900">100% Pure Veg</p>
                 </div>
-                <p className="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">Zero Non-Veg • Certified Pure</p>
+                <p className="text-[10px] text-emerald-700 font-extrabold uppercase tracking-wider">Zero Non-Veg • Certified Pure</p>
               </div>
             </div>
 
