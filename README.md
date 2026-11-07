@@ -5,62 +5,94 @@ A modern, responsive, light-themed royal vegetarian restaurant web application b
 
 ---
 
+## 📁 Image Directory Structure (Easy Modification & Alteration)
+
+All images used across the website are organized into dedicated, human-readable subfolders inside the root **`Images/`** directory. You can easily view, replace, or modify any image directly:
+
+```
+Images/
+  ├── Banners/                   <-- Widescreen Landscape Promotional Banners
+  │     ├── Banner-1.png         (Real Taste of Pure Veg)
+  │     ├── Banner-2.png         (Diwali & Festival Specials)
+  │     ├── Banner-3.png         (Temple Proximity / Special Feasts)
+  │     └── Banner-4.png         (Girivalam Yatri Energy Packs)
+  │
+  ├── Logo/                      <-- Restaurant Brand Logos & Icons
+  │     ├── logo.svg
+  │     ├── logo.png
+  │     └── logo-192.png
+  │
+  ├── Menu/                      <-- 27 Pure Vegetarian Food Dish Photos
+  │     ├── podi-thatte-idli.jpg
+  │     ├── ghee-pongal.jpg
+  │     ├── medu-vada.jpg
+  │     ├── poori-masala.jpg
+  │     ├── ghee-roast-dosa.jpg
+  │     ├── podi-masala-dosa.jpg
+  │     ├── onion-rava-dosa.jpg
+  │     ├── paneer-butter-dosa.jpg
+  │     ├── maharaja-royal-thali.jpg
+  │     ├── temple-puliyodarai.jpg
+  │     ├── bisibelebath.jpg
+  │     ├── temple-curd-rice.jpg
+  │     ├── shahi-paneer-kofta.jpg
+  │     ├── dal-makhani.jpg
+  │     ├── veg-dum-biryani.jpg
+  │     ├── butter-garlic-naan.jpg
+  │     ├── paneer-malai-tikka.jpg
+  │     ├── crispy-corn.jpg
+  │     ├── dahi-puri.jpg
+  │     ├── girivalam-yatri-pack.jpg
+  │     ├── sabudana-khichdi.jpg
+  │     ├── sakkarai-pongal.jpg
+  │     ├── elaneer-payasam.jpg
+  │     ├── shahi-tukda.jpg
+  │     ├── ghee-rava-kesari.jpg
+  │     ├── degree-filter-kaapi.jpg
+  │     ├── rose-badam-milk.jpg
+  │     └── tender-coconut.jpg
+  │
+  ├── Temple/                    <-- Sacred Arunachaleswara Temple Photos
+  │     └── temple-gopuram.jpg   (Your uploaded Raja Gopuram photo)
+  │
+  └── Ambience/                  <-- Dining Sanctuary & Hygiene Photos
+        ├── dining-hall.jpg
+        ├── family-enclave.jpg
+        └── clean-kitchen.jpg
+```
+
+> **💡 How to Modify Any Image:**
+> Simply replace any image file inside `Images/Menu/`, `Images/Banners/`, `Images/Temple/`, or `Images/Logo/` with your updated image using the same file name, and the website will automatically display your new image without touching code!
+
+---
+
 ## 🌟 Key Features & Implementation Highlights
 
-### 1. 📱 Dual Layout: Seamless Mobile App & Desktop Web Experience
-- **Mobile Experience (App Layout)**:
-  - Bottom navigation bar (`Home`, `Menu`, `Order`, `Girivalam`, `Contact`) with interactive badges and pulse indicators.
-  - Sticky top brand bar with quick order status.
-  - Slide-in bottom sheet / drawer cart.
-  - Touch-friendly horizontal category filter pills.
-  - PWA Ready (`manifest.json`, mobile meta tags, app icons, standalone launch support).
-- **Desktop & Laptop Experience (Web Layout)**:
-  - Expansive royal navbar with spiritual notice banner, telephone quick-dial, table booking modal, and cart indicator.
-  - Dedicated `/order` route with a **split dual-column layout** (catalog on left, live sticky bill & WhatsApp checkout on right).
-  - High-resolution hero section inspired by Arunachaleswara Temple and Mount Arunachala.
+### 1. 🖼️ Landscape Banner Slider (Below Menu Bar)
+- Displays your 4 landscape banners from `Images/Banners/` (`Banner-1.png`, `Banner-2.png`, `Banner-3.png`, `Banner-4.png`).
+- **Zero typed text overlay**: Allows your pre-designed artwork, Diwali specials, and food graphics to be seen clearly without obstruction.
+- **Landscape Filled**: Edge-to-edge widescreen aspect ratio (`16:7` / `21:8`), auto-sliding every 4.5 seconds with navigation controls and active dots.
+- Clicking any banner opens the online order page ([`/order`](file:///home/sri/Documents/SPR-Web/src/pages/Order.jsx)).
 
-### 2. 🎨 Brand Color Palette & Royal Typography (Strictly Light Theme)
+### 2. 📱 Dual Layout: Mobile App & Desktop Web Experience
+- **Mobile Experience (App Layout)**:
+  - Bottom navigation bar (`Home`, `Menu`, `Order` with live counter badge, `Girivalam`, `Contact`).
+  - Slide-out bottom sheet cart drawer with quick item addition, quantity stepper, and preparation notes.
+  - PWA Ready (`manifest.json`, mobile meta tags, app icons).
+- **Desktop & Laptop Experience (Web Layout)**:
+  - Expansive royal navbar with menu alignment perfected for laptop screens (1024px – 1440px).
+  - Dedicated `/order` route with a **split dual-column layout** (catalog on left, live sticky bill & WhatsApp checkout on right).
+
+### 3. 🌿 100% Pure Vegetarian Green & Royal Light Palette
 - **Beach Sand**: `#F4EBDD`
 - **Pure White**: `#FFFFFF`
-- **Natural Green**: `#759477`
-- **Soft Gold**: `#D8C6A0`
-- **Warm Cream**: `#E8E2D5`
-- **Forest Green Accent**: `#405B45`
-- **Typography**: Royal serif titles (`Playfair Display` & `Cormorant Garamond`) paired with modern, crisp UI font (`Plus Jakarta Sans`).
+- **Emerald Veg Green**: `#1B5E20`, `#16A34A`, `#15803D`, `#2E7D32`
+- **Temple Gold**: `#C5A059` / `#D8C6A0`
 
-### 3. 🍛 Dedicated Food Ordering System (`/order`)
-- Full categorization: Breakfast & Tiffin, Dosa Craft, Royal Thalis & Rice, North Indian Curries & Tandoor, Starters & Chaat, Sweets & Desserts, Filter Kaapi & Beverages, Girivalam Fasting Specials.
-- **Search & Filter**: Real-time search across English & Tamil dish names, Jain filter, Chef Special filter.
-- **Order Types**:
-  - `Takeaway / Pickup` (with pickup time slots).
-  - `Doorstep Delivery` in Thiruvannamalai (address & landmark inputs).
-  - `Dine-in` (with table number selection).
-- **Interactive Cart**: Increment, decrement, custom dietary notes per item.
-- **Coupons**: Working coupon codes (`GIRIVALAM10` for 10% off, `ROYAL50` for ₹50 off on ₹300+ orders).
-- **WhatsApp Direct Checkout**: Automatically formats and encodes a clean, structured WhatsApp message with customer details, order type, ordered dishes, GST breakdown, and sends directly to the SPR WhatsApp hotline (`+91 94432 15678`).
-
-### 4. 🌕 Unique SPR 360° Feature: Girivalam & Pournami Specials (`/girivalam`)
-- Tailored for the millions of pilgrims circumambulating Mount Arunachala (14 km).
-- Special **Yatri Energy Meal Boxes** in eco-friendly packaging.
-- Dedicated **Sattvic Fasting (Vrat)** food (no onion, no garlic, rock salt).
-- Pournami full-moon dates calendar and group bus catering bookings.
-
-### 5. 🪑 Table Reservation & Smart QR Dine-in Modal
-- Advanced table reservations for families and devotee tour groups.
-- Dine-in QR Menu feature preview for hotel rooms and table dining.
-
-### 6. ⭐ Genuine Customer Reviews (`/reviews`)
-- Google Reviews summary (4.8★ with 2,450+ reviews).
-- Filterable ratings and interactive "Write a Review" modal.
-
-### 7. 📸 Royal Photo Gallery (`/gallery`)
-- Categorized photo showcase: Ambience, Dishes, Girivalam & Temple, Kitchen Hygiene.
-- Fullscreen Lightbox viewer.
-
-### 8. 📍 Temple Proximity & Contact (`/contact`)
-- 350 meters from East Raja Gopuram, Arunachaleswara Temple.
-- Interactive Google Maps integration and walking/driving route guide.
-- Floating WhatsApp concierge accessible across every page.
+### 4. 🍛 Dedicated Food Ordering System (`/order`)
+- Comprehensive pure vegetarian menu with Tamil & English dish names, spice meters, and Jain markers.
+- Order type selector: `Takeaway`, `Delivery` (in Thiruvannamalai), or `Dine-in` (Table number).
+- Automatic formatted WhatsApp message generator sending directly to the SPR Hotline (`+91 94432 15678`).
 
 ---
 
@@ -77,13 +109,3 @@ npm run dev
 npm run build
 npm run preview
 ```
-
----
-
-## 🛠️ Tech Stack
-- **Framework**: React 18 + Vite 6
-- **Routing**: React Router DOM v6
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **Celebration Effects**: Canvas Confetti
-- **PWA**: Web App Manifest & App Icons

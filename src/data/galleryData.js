@@ -12,7 +12,7 @@ export const GALLERY_ITEMS = [
     title: 'Sri Arunachaleswara Temple - Thiruvannamalai',
     category: 'girivalam',
     description: 'The sacred East Raja Gopuram of Arunachaleswara Temple, located only 350 meters from Sri Padmavati Restaurant.',
-    image: '/temple.jpg',
+    image: '/images/Temple/temple-gopuram.jpg',
     tag: 'Sacred Temple'
   },
   {
@@ -20,7 +20,7 @@ export const GALLERY_ITEMS = [
     title: 'Sri Padmavati Pure Veg Royal Feast',
     category: 'food',
     description: 'Authentic 100% pure vegetarian culinary feast prepared with certified pure cow ghee.',
-    image: '/ad-banner.png',
+    image: '/images/Banners/Banner-1.png',
     tag: 'Pure Veg Feast'
   },
   {
@@ -28,7 +28,7 @@ export const GALLERY_ITEMS = [
     title: 'Royal Dining Hall with Sand & Gold Accents',
     category: 'ambience',
     description: 'Spacious, air-conditioned royal dining hall designed with beach sand aesthetics and warm temple lighting.',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/Ambience/dining-hall.jpg',
     tag: 'Ambience'
   },
   {
@@ -36,7 +36,7 @@ export const GALLERY_ITEMS = [
     title: 'Golden Crispy Ghee Roast Dosa',
     category: 'food',
     description: 'Freshly cast golden cone dosa with three traditional chutneys and temple sambar.',
-    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/Menu/ghee-roast-dosa.jpg',
     tag: 'Bestseller'
   },
   {
@@ -44,7 +44,7 @@ export const GALLERY_ITEMS = [
     title: 'Modern Clean Kitchen & Pure Sattvic Preparation',
     category: 'kitchen',
     description: 'Hospital grade stainless-steel royal kitchen with certified zero-adulteration ghee and organic pulses.',
-    image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/Ambience/clean-kitchen.jpg',
     tag: 'Hygiene'
   },
   {
@@ -52,7 +52,7 @@ export const GALLERY_ITEMS = [
     title: 'Thiruvannamalai Degree Filter Kaapi in Brass Dabara',
     category: 'food',
     description: 'Freshly roasted plantation chicory coffee served in traditional South Indian brassware.',
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/Menu/degree-filter-kaapi.jpg',
     tag: 'Tradition'
   },
   {
@@ -60,7 +60,7 @@ export const GALLERY_ITEMS = [
     title: 'Family Dining Enclave',
     category: 'ambience',
     description: 'Comfortable family seating with traditional brass oil lamps and serene natural greens.',
-    image: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/Ambience/family-enclave.jpg',
     tag: 'Hospitality'
   },
   {
@@ -68,7 +68,7 @@ export const GALLERY_ITEMS = [
     title: 'Tender Coconut Elaneer Payasam & Desserts',
     category: 'food',
     description: 'Chilled natural elaneer payasam and royal sweets prepared fresh every morning.',
-    image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/Menu/elaneer-payasam.jpg',
     tag: 'Dessert'
   },
   {
@@ -76,7 +76,7 @@ export const GALLERY_ITEMS = [
     title: 'Pournami Girivalam Devotees Refreshment Point',
     category: 'girivalam',
     description: 'Devotees refreshing themselves during full moon Girivalam circumambulation.',
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/Temple/temple-gopuram.jpg',
     tag: 'Pilgrimage'
   },
 ];

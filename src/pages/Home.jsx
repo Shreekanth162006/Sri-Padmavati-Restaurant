@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <div className="space-y-12 sm:space-y-20 pb-16">
       
-      {/* BANNER PANEL SLIDER BELOW THE MENU BAR */}
+      {/* BANNER PANEL SLIDER BELOW THE MENU BAR (Using Images/Banners/ images) */}
       <BannerSlider />
 
       {/* SECTION 1: ROYAL HERO SECTION WITH USER'S TEMPLE IMAGE & LUSH VEG THEME */}
@@ -43,7 +43,7 @@ export default function Home() {
         {/* Crystal Clear Temple Background Using User's Exact Pasted Image */}
         <div className="absolute inset-0 z-0">
           <img
-            src="/temple.jpg"
+            src="/images/Temple/temple-gopuram.jpg"
             alt="Arunachaleswara Temple Thiruvannamalai"
             className="w-full h-full object-cover object-center filter contrast-105 brightness-95"
           />
@@ -161,7 +161,7 @@ export default function Home() {
               
               <div className="relative rounded-2xl overflow-hidden border-2 border-emerald-300 shadow-md h-52 bg-stone-900 group">
                 <img
-                  src="/temple.jpg"
+                  src="/images/Temple/temple-gopuram.jpg"
                   alt="Arunachaleswarar Temple View"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -266,12 +266,12 @@ export default function Home() {
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <div className="space-y-3 sm:space-y-4">
                   <img
-                    src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80"
+                    src="/images/Menu/podi-thatte-idli.jpg"
                     alt="Steaming Hot Podi Idlis"
                     className="rounded-2xl shadow-md object-cover h-44 sm:h-56 w-full border-2 border-emerald-200"
                   />
                   <img
-                    src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
+                    src="/images/Menu/degree-filter-kaapi.jpg"
                     alt="Degree Filter Coffee"
                     className="rounded-2xl shadow-md object-cover h-36 sm:h-44 w-full border-2 border-emerald-200"
                   />
@@ -279,12 +279,12 @@ export default function Home() {
 
                 <div className="space-y-3 sm:space-y-4 pt-6">
                   <img
-                    src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80"
+                    src="/images/Menu/maharaja-royal-thali.jpg"
                     alt="Maharaja Royal Thali"
                     className="rounded-2xl shadow-md object-cover h-36 sm:h-44 w-full border-2 border-emerald-200"
                   />
                   <img
-                    src="/temple.jpg"
+                    src="/images/Temple/temple-gopuram.jpg"
                     alt="Temple Devotee Ambience"
                     className="rounded-2xl shadow-md object-cover h-44 sm:h-56 w-full border-2 border-emerald-200"
                   />

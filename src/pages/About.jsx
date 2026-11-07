@@ -30,7 +30,7 @@ export default function About() {
             The Story of Sri Padmavati
           </h1>
 
-          <p className="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed font-medium">
             Born at the footsteps of Mount Arunachala in Thiruvannamalai, we unite the sanctity of temple prasadam with the refined elegance of a royal vegetarian dining court.
           </p>
         </div>
@@ -61,7 +61,7 @@ export default function About() {
 
           <div className="relative">
             <img
-              src="/temple.jpg"
+              src="/images/Temple/temple-gopuram.jpg"
               alt="Sri Arunachaleswara Temple Thiruvannamalai"
               className="rounded-3xl shadow-royal-lg object-cover w-full h-80 sm:h-96 border-2 border-emerald-500/40"
             />
@@ -179,12 +179,12 @@ export default function About() {
 
             <div className="grid grid-cols-2 gap-3">
               <img
-                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80"
+                src="/images/Ambience/clean-kitchen.jpg"
                 alt="Kitchen hygiene"
                 className="rounded-2xl h-44 sm:h-52 w-full object-cover border border-white/10"
               />
               <img
-                src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=600&q=80"
+                src="/images/Menu/ghee-roast-dosa.jpg"
                 alt="Dosa preparation"
                 className="rounded-2xl h-44 sm:h-52 w-full object-cover border border-white/10"
               />
