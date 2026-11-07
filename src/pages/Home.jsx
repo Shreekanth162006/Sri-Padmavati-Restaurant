@@ -16,7 +16,8 @@ import {
   Award,
   ChevronRight,
   Flame,
-  CheckCircle2
+  CheckCircle2,
+  Leaf
 } from 'lucide-react';
 import { MENU_ITEMS } from '../data/menuData';
 import { REVIEWS_LIST, REVIEWS_STATS } from '../data/reviewsData';
@@ -26,126 +27,185 @@ import VegBadge from '../components/VegBadge';
 export default function Home() {
   const { addToCart, setQuickViewItem, openCart, setIsTableModalOpen } = useCart();
 
-  // Pick top signature dishes
+  // Top signature dishes
   const signatureDishes = MENU_ITEMS.filter(item => item.isChefSpecial || item.isBestseller).slice(0, 6);
 
   return (
     <div className="space-y-16 sm:space-y-24 pb-12">
       
-      {/* SECTION 1: ROYAL HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-spr-sand/30 pt-6 pb-12 sm:pb-20">
-        {/* Background Decorative Temple Elements */}
+      {/* SECTION 1: ROYAL HERO SECTION WITH CLEAR VISIBLE TEMPLE & LUSH VEG THEME */}
+      <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-6 pb-14 sm:pb-20">
+        
+        {/* Crystal Clear Temple Background (Vivid & Distinct, No heavy blur) */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=2000&q=80"
-            alt="Thiruvannamalai Arunachala Temple Background"
-            className="w-full h-full object-cover object-center opacity-25 filter blur-[1px] transform scale-105"
+            src="https://images.unsplash.com/photo-1609766857041-ed402ea8069a?auto=format&fit=crop&w=2200&q=85"
+            alt="Arunachaleswara Temple Raja Gopuram Thiruvannamalai"
+            className="w-full h-full object-cover object-center filter contrast-105 brightness-95"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#F4EBDD]/90 via-[#F4EBDD]/70 to-[#FAF6EE]" />
+          {/* Subtle light vignette so temple architecture stays prominently visible */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-black/35 to-black/50" />
         </div>
 
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-8 animate-fade-in">
+        {/* Hero Content Container */}
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full animate-fade-in">
           
-          {/* Spiritual Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-spr-gold shadow-sm backdrop-blur-xs">
-            <Sparkles className="w-4 h-4 text-spr-gold-royal" />
-            <span className="text-xs sm:text-sm font-semibold tracking-wider text-spr-green-forest uppercase">
-              Thiruvannamalai • Sacred Arunachala Foothills
-            </span>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            {/* Left Glassmorphism Royal Card with Crisp Readable Text */}
+            <div className="lg:col-span-8 bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 md:p-12 border-2 border-emerald-600/40 shadow-2xl space-y-6">
+              
+              {/* Vibrant Veg & Temple Proximity Badges */}
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-900 shadow-xs">
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></div>
+                  <span className="text-xs font-extrabold tracking-wider uppercase">
+                    100% Pure Sattvic Veg
+                  </span>
+                </div>
 
-          {/* Main Headline & Tagline */}
-          <div className="space-y-3 sm:space-y-4">
-            <h1 className="font-royal text-4xl sm:text-6xl md:text-7xl font-extrabold text-stone-900 tracking-tight leading-[1.15]">
-              Sri Padmavati <span className="gold-gradient-text block sm:inline">Restaurant</span>
-            </h1>
-            <p className="font-royal italic text-xl sm:text-2xl md:text-3xl text-spr-green-forest font-medium">
-              A Royal Taste of Vegetarian Tradition
-            </p>
-          </div>
-
-          {/* Supporting Text */}
-          <p className="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-stone-600 leading-relaxed font-normal">
-            Experience authentic South Indian tiffin, grand maharaja thalis, and sattvic delicacies crafted with pure country cow ghee in a tranquil, light royal sanctuary.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            {/* Separate Order Route /order as strictly requested */}
-            <Link
-              to="/order"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-spr-green-forest hover:bg-spr-green-dark text-white font-bold text-sm sm:text-base shadow-royal hover:shadow-royal-lg transition-all flex items-center justify-center gap-2.5 active-press group"
-            >
-              <ShoppingBag className="w-5 h-5 text-spr-sand group-hover:scale-110 transition-transform" />
-              <span>Order Online Now</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-
-            <Link
-              to="/menu"
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-spr-sand/70 text-spr-green-forest border-2 border-spr-gold/60 font-bold text-sm sm:text-base shadow-xs transition-all flex items-center justify-center gap-2 active-press"
-            >
-              <UtensilsCrossed className="w-4 h-4 text-spr-gold-royal" />
-              <span>Explore Royal Menu</span>
-            </Link>
-          </div>
-
-          {/* Key Trust Highlights */}
-          <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-left">
-            <div className="bg-white/80 backdrop-blur-xs p-3 rounded-2xl border border-spr-gold/30 shadow-xs flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-spr-sand flex items-center justify-center text-spr-green-forest shrink-0">
-                <VegBadge />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-spr-sand border border-spr-gold text-stone-800 shadow-xs">
+                  <MapPin className="w-3.5 h-3.5 text-spr-green-forest" />
+                  <span className="text-xs font-bold">
+                    350m from Arunachaleswara Raja Gopuram
+                  </span>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-bold text-stone-800">100% Pure Veg</p>
-                <p className="text-[10px] text-stone-500">Sattvic & Jain Options</p>
+
+              {/* Main Headline & Tagline */}
+              <div className="space-y-2">
+                <h1 className="font-royal text-3xl sm:text-5xl md:text-6xl font-extrabold text-stone-900 tracking-tight leading-[1.15]">
+                  Sri Padmavati <span className="text-spr-green-forest block sm:inline">Restaurant</span>
+                </h1>
+                <p className="font-royal italic text-lg sm:text-2xl text-amber-900 font-semibold">
+                  A Royal Taste of Vegetarian Tradition
+                </p>
               </div>
+
+              {/* Supporting Text */}
+              <p className="text-sm sm:text-base text-stone-700 leading-relaxed max-w-2xl">
+                Experience authentic South Indian pure vegetarian dining in the sacred presence of Mount Arunachala. Crispy golden ghee roast dosas, fragrant maharaja thalis, and temple prasadam cooked with pure cow ghee.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <Link
+                  to="/order"
+                  className="px-7 py-3.5 rounded-2xl bg-spr-green-forest hover:bg-spr-green-dark text-white font-extrabold text-sm shadow-lg hover:shadow-veg-glow transition-all flex items-center justify-center gap-2.5 active-press group"
+                >
+                  <ShoppingBag className="w-4 h-4 text-spr-sand group-hover:scale-110 transition-transform" />
+                  <span>Order Online Now (/order)</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+
+                <Link
+                  to="/menu"
+                  className="px-6 py-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-spr-green-forest border-2 border-emerald-600 font-extrabold text-sm shadow-xs transition-all flex items-center justify-center gap-2 active-press"
+                >
+                  <UtensilsCrossed className="w-4 h-4 text-emerald-700" />
+                  <span>Explore Pure Veg Menu</span>
+                </Link>
+              </div>
+
+              {/* Key Trust Highlights with Lush Green Accents */}
+              <div className="pt-4 border-t border-stone-200 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                    <Leaf className="w-4 h-4 text-emerald-700" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-extrabold text-emerald-950">100% Veg</p>
+                    <p className="text-[10px] text-stone-500">Pure Cow Ghee</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                    <Award className="w-4 h-4 text-amber-700" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-extrabold text-stone-900">Jain Options</p>
+                    <p className="text-[10px] text-stone-500">No Onion, No Garlic</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                    <Star className="w-4 h-4 fill-emerald-600 text-emerald-600" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-extrabold text-stone-900">4.8★ Rating</p>
+                    <p className="text-[10px] text-stone-500">2,450+ Pilgrims</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                    <Clock className="w-4 h-4 text-emerald-700" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-extrabold text-stone-900">Open 7 Days</p>
+                    <p className="text-[10px] text-stone-500">6:30 AM - 10:30 PM</p>
+                  </div>
+                </div>
+              </div>
+
             </div>
 
-            <div className="bg-white/80 backdrop-blur-xs p-3 rounded-2xl border border-spr-gold/30 shadow-xs flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-amber-100 flex items-center justify-center text-amber-800 shrink-0">
-                <Award className="w-4 h-4 text-amber-700" />
+            {/* Right Card: Dedicated Temple Landmark Showcase Badge */}
+            <div className="lg:col-span-4 bg-white/95 backdrop-blur-md rounded-3xl p-5 border-2 border-emerald-600/40 shadow-2xl space-y-3.5">
+              
+              <div className="relative rounded-2xl overflow-hidden border border-emerald-300 shadow-md h-48 bg-stone-900 group">
+                <img
+                  src="https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=800&q=80"
+                  alt="Arunachaleswarar Temple Gopuram Detail"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-2.5 left-2.5 bg-emerald-800 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                  <MapPin className="w-3 h-3 text-amber-300" />
+                  <span>Arunachaleswara Gopuram</span>
+                </div>
               </div>
+
               <div>
-                <p className="text-xs font-bold text-stone-800">Pure Cow Ghee</p>
-                <p className="text-[10px] text-stone-500">Zero Adulteration</p>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-extrabold text-emerald-900">Temple City Dining</span>
+                  <span className="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">350m Away</span>
+                </div>
+                <h4 className="font-royal text-base font-bold text-stone-900 mt-1">
+                  Arunachaleswara Sacred Landmark
+                </h4>
+                <p className="text-xs text-stone-600 mt-0.5 leading-relaxed">
+                  Located steps away from the historic East Raja Gopuram, Sri Padmavati offers the ideal sanctuary to break your fast or enjoy a royal family feast.
+                </p>
               </div>
+
+              <div className="pt-1 flex flex-col gap-2">
+                <button
+                  onClick={() => setIsTableModalOpen(true)}
+                  className="w-full py-2.5 rounded-xl bg-spr-green-forest hover:bg-spr-green-dark text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-spr-sand" />
+                  <span>Reserve Table Near Temple</span>
+                </button>
+              </div>
+
             </div>
 
-            <div className="bg-white/80 backdrop-blur-xs p-3 rounded-2xl border border-spr-gold/30 shadow-xs flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
-                <Star className="w-4 h-4 fill-emerald-600 text-emerald-600" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-stone-800">4.8★ Google Rated</p>
-                <p className="text-[10px] text-stone-500">2,450+ Pilgrim Reviews</p>
-              </div>
-            </div>
-
-            <div className="bg-white/80 backdrop-blur-xs p-3 rounded-2xl border border-spr-gold/30 shadow-xs flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-spr-sand flex items-center justify-center text-spr-green-forest shrink-0">
-                <MapPin className="w-4 h-4 text-spr-green-forest" />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-stone-800">Temple Proximity</p>
-                <p className="text-[10px] text-stone-500">350m to Raja Gopuram</p>
-              </div>
-            </div>
           </div>
 
         </div>
       </section>
 
-      {/* SECTION 2: WELCOME TO SPR & SATTIC HOSPITALITY */}
+      {/* SECTION 2: WELCOME TO SPR & 100% SATTVIC VEG PROMISE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-14 border border-spr-gold/40 shadow-royal">
+        <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-14 border-2 border-emerald-500/30 shadow-royal">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             
             <div className="space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-spr-gold-royal uppercase">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Hospitality of Arunachala</span>
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full uppercase border border-emerald-300">
+                <Leaf className="w-3.5 h-3.5 text-emerald-700" />
+                <span>100% Pure Vegetarian Hospitality</span>
               </div>
               
               <h2 className="font-royal text-3xl sm:text-4xl font-bold text-stone-900 leading-snug">
@@ -153,29 +213,29 @@ export default function Home() {
               </h2>
 
               <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-                In the holy town of Thiruvannamalai, dining is not merely an activity—it is a sacred offering. Sri Padmavati Restaurant was founded with the aspiration to bring royal, light, and pristine dining to pilgrims, travelers, and local families.
+                In the holy town of Thiruvannamalai, pure vegetarian dining is treated as a sacred offering. Sri Padmavati Restaurant brings royal, light, and pristine dining to pilgrims, travelers, and local families.
               </p>
 
               <div className="space-y-3 pt-2 text-xs sm:text-sm text-stone-700">
                 <div className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-spr-sand flex items-center justify-center text-spr-green-forest shrink-0 mt-0.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-spr-green-forest" />
+                  <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0 mt-0.5 border border-emerald-300">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                   </div>
-                  <p><strong>Aromatic Traditional Cooking:</strong> Fresh coconut chutneys ground thrice daily, fragrant rasam made with country tomatoes, and hand-beaten filter coffee.</p>
+                  <p><strong>100% Pure Cow Ghee & Cold-Pressed Oils:</strong> Zero palm oil or chemical adulterants. Every podi thatte idli, dosa, and sweet is prepared with pure golden ghee.</p>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-spr-sand flex items-center justify-center text-spr-green-forest shrink-0 mt-0.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-spr-green-forest" />
+                  <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0 mt-0.5 border border-emerald-300">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                   </div>
-                  <p><strong>Royal Sand & Gold Ambience:</strong> Relax in an air-conditioned dining sanctuary featuring calming beach sand tones, soft gold details, and natural green accents.</p>
+                  <p><strong>Lush Sand & Emerald Sanctuary:</strong> Dine in a peaceful, fully air-conditioned court styled with calming beach sand tones, soft gold, and natural green foliage.</p>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-spr-sand flex items-center justify-center text-spr-green-forest shrink-0 mt-0.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-spr-green-forest" />
+                  <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0 mt-0.5 border border-emerald-300">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                   </div>
-                  <p><strong>Care for Girivalam Devotees:</strong> Extended dining hours during Pournami (Full Moon) and specially designed easy-to-digest yatri energy meals.</p>
+                  <p><strong>Dedicated Jain & Girivalam Vrat Options:</strong> Specially curated no-onion, no-garlic fasting dishes prepared in separate sattvic cookware.</p>
                 </div>
               </div>
 
@@ -184,32 +244,32 @@ export default function Home() {
                   to="/about"
                   className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-spr-green-forest hover:text-spr-green-dark"
                 >
-                  <span>Read Our Heritage Story</span>
+                  <span>Read Our Heritage & Kitchen Standards</span>
                   <ChevronRight className="w-4 h-4" />
                 </Link>
 
                 <button
                   onClick={() => setIsTableModalOpen(true)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-spr-sand hover:bg-spr-cream text-spr-green-forest border border-spr-gold/40"
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-spr-green-forest border border-emerald-300"
                 >
                   Reserve Table / QR View
                 </button>
               </div>
             </div>
 
-            {/* Imagery Grid */}
+            {/* Imagery Grid with Temple & Food */}
             <div className="relative">
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <div className="space-y-3 sm:space-y-4">
                   <img
                     src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80"
                     alt="Steaming Hot Podi Idlis"
-                    className="rounded-2xl shadow-md object-cover h-44 sm:h-56 w-full border border-spr-sand"
+                    className="rounded-2xl shadow-md object-cover h-44 sm:h-56 w-full border-2 border-emerald-200"
                   />
                   <img
                     src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
                     alt="Degree Filter Coffee"
-                    className="rounded-2xl shadow-md object-cover h-36 sm:h-44 w-full border border-spr-sand"
+                    className="rounded-2xl shadow-md object-cover h-36 sm:h-44 w-full border-2 border-emerald-200"
                   />
                 </div>
 
@@ -217,20 +277,25 @@ export default function Home() {
                   <img
                     src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80"
                     alt="Maharaja Royal Thali"
-                    className="rounded-2xl shadow-md object-cover h-36 sm:h-44 w-full border border-spr-sand"
+                    className="rounded-2xl shadow-md object-cover h-36 sm:h-44 w-full border-2 border-emerald-200"
                   />
                   <img
-                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80"
-                    alt="Royal Ambience Seating"
-                    className="rounded-2xl shadow-md object-cover h-44 sm:h-56 w-full border border-spr-sand"
+                    src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=600&q=80"
+                    alt="Temple Devotee Ambience"
+                    className="rounded-2xl shadow-md object-cover h-44 sm:h-56 w-full border-2 border-emerald-200"
                   />
                 </div>
               </div>
 
-              {/* Floating Badge */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-royal-lg border border-spr-gold text-center">
-                <p className="font-royal text-lg font-bold text-spr-green-dark">100% Sattvic</p>
-                <p className="text-[10px] text-stone-500 font-medium">Ghee & Organic Ingredients</p>
+              {/* Floating Green Veg Badge */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-royal-lg border-2 border-emerald-500 text-center">
+                <div className="flex items-center justify-center gap-1.5 mb-0.5">
+                  <div className="w-3.5 h-3.5 border-2 border-emerald-600 rounded-[3px] p-0.5 flex items-center justify-center">
+                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-600"></div>
+                  </div>
+                  <p className="font-royal text-lg font-extrabold text-emerald-900">100% Pure Veg</p>
+                </div>
+                <p className="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">Zero Non-Veg • Certified Pure</p>
               </div>
             </div>
 
@@ -238,11 +303,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 3: SIGNATURE FOOD HIGHLIGHTS */}
+      {/* SECTION 3: SIGNATURE PURE VEG FOOD HIGHLIGHTS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold tracking-widest text-spr-gold-royal uppercase">
-            Culinary Craftsmanship
+          <span className="text-xs font-extrabold tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full uppercase border border-emerald-300">
+            Pure Vegetarian Delicacies
           </span>
           <h2 className="font-royal text-3xl sm:text-4xl font-bold text-stone-900">
             Royal Signature Dishes
@@ -292,7 +357,7 @@ export default function Home() {
                   </div>
 
                   {dish.tamilName && (
-                    <p className="text-xs text-spr-green-forest font-medium">
+                    <p className="text-xs text-spr-green-forest font-semibold">
                       {dish.tamilName}
                     </p>
                   )}
@@ -305,7 +370,7 @@ export default function Home() {
                 {/* Pricing & Add Trigger */}
                 <div className="pt-2 border-t border-stone-100 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] text-stone-400 block">Price</span>
+                    <span className="text-[10px] text-stone-400 block font-medium">Price</span>
                     <span className="font-royal text-xl font-bold text-stone-900">
                       ₹{dish.price}
                     </span>
@@ -314,7 +379,7 @@ export default function Home() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setQuickViewItem(dish)}
-                      className="p-2.5 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors text-xs font-medium"
+                      className="p-2.5 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-stone-100 transition-colors text-xs font-semibold"
                       title="View Details"
                     >
                       Details
@@ -325,7 +390,7 @@ export default function Home() {
                         addToCart(dish, 1);
                         openCart();
                       }}
-                      className="px-4 py-2.5 rounded-xl bg-spr-green-forest hover:bg-spr-green-dark text-white text-xs font-bold shadow-xs transition-all active-press flex items-center gap-1.5"
+                      className="px-4 py-2.5 rounded-xl bg-spr-green-forest hover:bg-spr-green-dark text-white text-xs font-extrabold shadow-xs transition-all active-press flex items-center gap-1.5"
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
                       <span>Add</span>
@@ -342,33 +407,30 @@ export default function Home() {
         <div className="text-center pt-10">
           <Link
             to="/menu"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-spr-sand hover:bg-spr-cream text-spr-green-forest border border-spr-gold font-bold text-sm shadow-xs transition-all active-press"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-spr-green-light hover:bg-emerald-100 text-spr-green-forest border-2 border-emerald-600 font-extrabold text-sm shadow-xs transition-all active-press"
           >
-            <span>View Complete Restaurant Menu (8+ Categories)</span>
+            <span>View Complete Pure Veg Menu (8+ Categories)</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>
 
-      {/* SECTION 4: SPR 360° GIRIVALAM & POURNAMI FEATURE */}
+      {/* SECTION 4: SPR 360° GIRIVALAM & TEMPLE SERVICE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-royal-green text-spr-sand p-6 sm:p-10 lg:p-12 shadow-royal-lg">
-          {/* Subtle Decorative Star/Moon Background Pattern */}
-          <div className="absolute -right-10 -bottom-10 w-72 h-72 rounded-full bg-white/5 blur-2xl pointer-events-none" />
-
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#133E18] via-[#1B5E20] to-[#133E18] text-spr-sand p-6 sm:p-10 lg:p-12 shadow-royal-lg border-2 border-emerald-500/40">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spr-gold/20 text-spr-gold text-xs font-bold uppercase tracking-wider border border-spr-gold/30">
-                <Moon className="w-3.5 h-3.5" />
-                <span>Monthly Girivalam & Temple Devotee Service</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/60 text-emerald-300 text-xs font-extrabold uppercase tracking-wider border border-emerald-400/40">
+                <Moon className="w-3.5 h-3.5 fill-current" />
+                <span>Monthly Girivalam & Devotee Fasting Service</span>
               </div>
 
               <h2 className="font-royal text-2xl sm:text-4xl font-bold text-white leading-tight">
                 Pournami Full-Moon Feasts & Yatri Energy Packs
               </h2>
 
-              <p className="text-xs sm:text-sm text-spr-sand/80 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-emerald-100/90 max-w-2xl leading-relaxed">
                 Circumambulating the sacred 14 km path around Mount Arunachala requires pure nourishment. Sri Padmavati prepares dedicated Girivalam Meal Boxes with temple tamarind rice, pepper milagu pongal, soothing curd rice, and cooling herbal water in eco-friendly packing.
               </p>
 
@@ -378,7 +440,7 @@ export default function Home() {
                   <p className="text-[11px] text-spr-sand/70">Pick up in 2 mins or delivered to your car/hotel</p>
                 </div>
                 <div className="bg-white/10 p-3 rounded-2xl border border-white/10">
-                  <p className="font-bold text-spr-gold">🌿 100% Sattvic Vrat Food</p>
+                  <p className="font-bold text-emerald-300">🌿 100% Sattvic Vrat Food</p>
                   <p className="text-[11px] text-spr-sand/70">No onion, no garlic, rock salt options available</p>
                 </div>
                 <div className="bg-white/10 p-3 rounded-2xl border border-white/10">
@@ -390,24 +452,25 @@ export default function Home() {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   to="/girivalam"
-                  className="px-6 py-3 rounded-xl bg-spr-sand hover:bg-spr-cream text-spr-green-forest font-bold text-xs shadow-md transition-all active-press"
+                  className="px-6 py-3 rounded-xl bg-spr-sand hover:bg-spr-cream text-spr-green-forest font-extrabold text-xs shadow-md transition-all active-press"
                 >
                   View Girivalam Specials & Schedule
                 </Link>
 
                 <Link
                   to="/order"
-                  className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs transition-all active-press"
+                  className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md transition-all active-press flex items-center gap-1.5"
                 >
-                  Pre-order Yatri Pack on WhatsApp
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  <span>Pre-order Yatri Pack on WhatsApp</span>
                 </Link>
               </div>
             </div>
 
             {/* Quick Promo Card */}
-            <div className="lg:col-span-4 bg-white text-stone-800 p-5 rounded-2xl shadow-xl border border-spr-gold/40 space-y-3">
+            <div className="lg:col-span-4 bg-white text-stone-800 p-5 rounded-2xl shadow-xl border-2 border-emerald-500 space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
                   Spiritual Pack
                 </span>
                 <span className="font-royal text-xl font-bold text-spr-green-forest">₹190</span>
@@ -428,7 +491,7 @@ export default function Home() {
                     openCart();
                   }
                 }}
-                className="w-full py-2.5 rounded-xl bg-spr-green-forest hover:bg-spr-green-dark text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm active-press"
+                className="w-full py-2.5 rounded-xl bg-spr-green-forest hover:bg-spr-green-dark text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm active-press"
               >
                 <ShoppingBag className="w-3.5 h-3.5" />
                 <span>Quick Add to Plate</span>
@@ -443,22 +506,22 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div className="space-y-2">
-            <span className="text-xs font-bold tracking-widest text-spr-gold-royal uppercase">
-              Pilgrim & Diner Testimonials
+            <span className="text-xs font-extrabold tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full uppercase border border-emerald-300">
+              Devotee & Diner Testimonials
             </span>
             <h2 className="font-royal text-3xl sm:text-4xl font-bold text-stone-900">
-              Loved by Devotees & Travelers
+              Loved by Pilgrims & Travelers
             </h2>
           </div>
 
-          <div className="flex items-center gap-3 bg-white p-3 rounded-2xl border border-spr-gold/40 shadow-xs">
+          <div className="flex items-center gap-3 bg-white p-3 rounded-2xl border-2 border-emerald-500/30 shadow-xs">
             <div className="flex items-center text-amber-400">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-current" />
               ))}
             </div>
             <div className="text-xs">
-              <span className="font-bold text-stone-900">4.8 / 5.0</span>
+              <span className="font-extrabold text-stone-900">4.8 / 5.0</span>
               <span className="text-stone-500"> on Google Reviews ({REVIEWS_STATS.totalReviews}+)</span>
             </div>
           </div>
@@ -494,7 +557,7 @@ export default function Home() {
                 <img
                   src={review.avatar}
                   alt={review.name}
-                  className="w-10 h-10 rounded-full object-cover border border-spr-sand"
+                  className="w-10 h-10 rounded-full object-cover border border-emerald-300"
                 />
                 <div>
                   <h5 className="text-xs font-bold text-stone-800">{review.name}</h5>
@@ -518,12 +581,12 @@ export default function Home() {
 
       {/* SECTION 6: LOCATION & CONTACT TEASER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-spr-sand/50 rounded-3xl p-6 sm:p-10 border border-spr-gold/40 shadow-xs">
+        <div className="bg-spr-sand/50 rounded-3xl p-6 sm:p-10 border-2 border-emerald-500/30 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             
             <div className="space-y-4">
-              <span className="text-xs font-bold tracking-widest text-spr-gold-royal uppercase">
-                Visit Us in Thiruvannamalai
+              <span className="text-xs font-extrabold tracking-widest text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full uppercase border border-emerald-300">
+                Temple Proximity in Thiruvannamalai
               </span>
               <h2 className="font-royal text-3xl font-bold text-stone-900">
                 Convenient Location Near Arunachaleswara Temple
@@ -568,7 +631,7 @@ export default function Home() {
             </div>
 
             {/* Embedded Visual Map Preview */}
-            <div className="relative rounded-2xl overflow-hidden border border-spr-gold/40 shadow-md h-64 sm:h-80 bg-stone-200">
+            <div className="relative rounded-2xl overflow-hidden border-2 border-emerald-600/30 shadow-md h-64 sm:h-80 bg-stone-200">
               <iframe
                 title="Sri Padmavati Restaurant Thiruvannamalai Map"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15582.464670086884!2d79.06013636977539!3d12.231267400000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bacc0f3db5e2c53%3A0x67cfafe7a26baea3!2sArulmigu%20Arunachaleswarar%20Temple!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
