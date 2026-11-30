@@ -15,17 +15,17 @@ export default function Gallery() {
       
       {/* Header */}
       <section className="max-w-4xl mx-auto px-4 text-center space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spr-sand border border-spr-gold text-xs font-semibold text-spr-green-forest uppercase tracking-wider">
-          <Sparkles className="w-3.5 h-3.5 text-spr-gold-royal" />
-          <span>Visual Journey</span>
+        <div className="eyebrow">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>FROM OUR KITCHEN</span>
         </div>
 
-        <h1 className="font-royal text-3xl sm:text-5xl font-extrabold text-stone-900">
-          Sri Padmavati Gallery
+        <h1 className="spr-heading">
+          Gather around <em>the good stuff.</em>
         </h1>
 
-        <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto">
-          Immerse yourself in our beach sand & gold dining halls, glistening pure ghee dosas, sacred temple sights, and spotless kitchens.
+        <p className="text-xs sm:text-sm text-[#686a63] max-w-xl mx-auto">
+          A glimpse of our sunlit dining halls, glistening pure cow ghee dosas, sacred temple views, and spotless kitchens.
         </p>
 
         {/* Category Filter Pills */}

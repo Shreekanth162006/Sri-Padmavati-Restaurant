@@ -12,6 +12,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { WHATSAPP_PHONE } from '../context/CartContext';
+import { MAP_DIRECTIONS_URL, MAP_EMBED_URL } from '../data/location';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -46,16 +47,16 @@ export default function Contact() {
       
       {/* Header */}
       <section className="max-w-4xl mx-auto px-4 text-center space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-spr-sand border border-spr-gold text-xs font-semibold text-spr-green-forest uppercase tracking-wider">
-          <Sparkles className="w-3.5 h-3.5 text-spr-gold-royal" />
-          <span>Warm Hospitality</span>
+        <div className="eyebrow">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>WARM HOSPITALITY</span>
         </div>
 
-        <h1 className="font-royal text-3xl sm:text-5xl font-extrabold text-stone-900">
-          Contact Sri Padmavati
+        <h1 className="spr-heading">
+          Visit us in <em>Thiruvannamalai.</em>
         </h1>
 
-        <p className="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto">
+        <p className="text-xs sm:text-sm text-[#686a63] max-w-xl mx-auto">
           We are located directly adjacent to Arunachaleswara Temple in Thiruvannamalai. Reach us by phone, WhatsApp, or visit us in person.
         </p>
       </section>
@@ -65,48 +66,53 @@ export default function Contact() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           
           <a
-            href="tel:+919443215678"
-            className="bg-white p-5 rounded-3xl border border-stone-200 shadow-app-card hover:shadow-royal transition-all space-y-2 block"
+            href="tel:+917550255256"
+            className="bg-[#ffffff] p-5 rounded-3xl border border-[#650709]/10 shadow-app-card hover:shadow-royal transition-all space-y-2 block"
           >
-            <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#f7eaea] text-[#650709] flex items-center justify-center">
               <Phone className="w-5 h-5" />
             </div>
-            <h4 className="font-royal text-base font-bold text-stone-900">Call Us Directly</h4>
-            <p className="text-xs text-stone-500 font-semibold">+91 94432 15678</p>
-            <p className="text-[11px] text-emerald-600 font-medium">Click to call immediately</p>
+            <h4 className="font-royal text-base font-bold text-[#151815]">Restaurant Orders</h4>
+            <p className="text-xs text-[#650709] font-bold">+91 7550 255 256</p>
+            <p className="text-[11px] text-[#686a63] font-medium">Sreya Palace Rooms/Hall: 72 000 88 007</p>
           </a>
 
           <a
             href={`https://wa.me/${WHATSAPP_PHONE}`}
             target="_blank"
             rel="noreferrer"
-            className="bg-white p-5 rounded-3xl border border-stone-200 shadow-app-card hover:shadow-royal transition-all space-y-2 block"
+            className="bg-[#ffffff] p-5 rounded-3xl border border-[#650709]/10 shadow-app-card hover:shadow-royal transition-all space-y-2 block"
           >
-            <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[#f7eaea] text-[#650709] flex items-center justify-center">
               <MessageCircle className="w-5 h-5" />
             </div>
-            <h4 className="font-royal text-base font-bold text-stone-900">WhatsApp Hotline</h4>
-            <p className="text-xs text-stone-500 font-semibold">+91 94432 15678</p>
-            <p className="text-[11px] text-emerald-600 font-medium">Fast 2-minute response</p>
+            <h4 className="font-royal text-base font-bold text-[#151815]">WhatsApp Orders</h4>
+            <p className="text-xs text-[#650709] font-bold">+91 7550 255 256</p>
+            <p className="text-[11px] text-[#686a63] font-medium">Book takeaway &amp; table requests</p>
           </a>
 
-          <div className="bg-white p-5 rounded-3xl border border-stone-200 shadow-app-card space-y-2">
-            <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center">
+          <div className="bg-[#ffffff] p-5 rounded-3xl border border-[#650709]/10 shadow-app-card space-y-2">
+            <div className="w-10 h-10 rounded-2xl bg-[#f3ebd8] text-[#a57c38] flex items-center justify-center">
               <Clock className="w-5 h-5" />
             </div>
-            <h4 className="font-royal text-base font-bold text-stone-900">Dining Timings</h4>
-            <p className="text-xs text-stone-600 font-semibold">6:30 AM – 10:30 PM</p>
-            <p className="text-[11px] text-stone-400">Open all 7 days of the week</p>
+            <h4 className="font-royal text-base font-bold text-[#151815]">Dining Timings</h4>
+            <p className="text-[11px] text-[#151815] font-semibold">Breakfast: 7:30 AM – 10:30 AM</p>
+            <p className="text-[11px] text-[#686a63]">Lunch: 12 PM – 3 PM · Dinner: 6 PM – 10 PM</p>
           </div>
 
-          <div className="bg-white p-5 rounded-3xl border border-stone-200 shadow-app-card space-y-2">
-            <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center">
+          <a
+            href={MAP_DIRECTIONS_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="bg-[#ffffff] p-5 rounded-3xl border border-[#650709]/10 shadow-app-card hover:shadow-royal transition-all space-y-2 block"
+          >
+            <div className="w-10 h-10 rounded-2xl bg-[#f7eaea] text-[#650709] flex items-center justify-center">
               <Compass className="w-5 h-5" />
             </div>
-            <h4 className="font-royal text-base font-bold text-stone-900">Temple Proximity</h4>
-            <p className="text-xs text-stone-600 font-semibold">350m to Raja Gopuram</p>
-            <p className="text-[11px] text-stone-400">East Car Street, Thiruvannamalai</p>
-          </div>
+            <h4 className="font-royal text-base font-bold text-[#151815]">Ground Floor, @SREYA PALACE</h4>
+            <p className="text-xs text-[#650709] font-semibold">21/16, 4th Street, Gandhinagar, Tiruvannamalai - 606601</p>
+            <p className="text-[11px] text-[#686a63]">Get directions on Google Maps</p>
+          </a>
 
         </div>
       </section>
@@ -225,24 +231,24 @@ export default function Contact() {
               </h4>
 
               <p className="leading-relaxed">
-                <strong>Address:</strong> Sri Padmavati Restaurant, East Car Street / Chengam Road, Opposite Sacred Tank, Near Sri Arunachaleswarar Temple, Thiruvannamalai, Tamil Nadu 606601.
+                <strong>Address:</strong> Sri Padmavati Restaurant, Ground Floor, @SREYA PALACE, 21/16, 4th Street, Gandhinagar, Tiruvannamalai - 606601.
               </p>
 
               <div className="pt-1 space-y-1.5 text-stone-600">
-                <p>• <strong>From Temple Raja Gopuram:</strong> 4 mins walking distance eastward.</p>
-                <p>• <strong>From Ramana Ashram:</strong> 5 mins by auto-rickshaw or car (1.8 km).</p>
-                <p>• <strong>From Thiruvannamalai Railway Station:</strong> 2.2 km (7 mins).</p>
-                <p>• <strong>Parking:</strong> Dedicated spacious parking for cars and two-wheelers.</p>
+                <p>• <strong>Breakfast:</strong> 7:30 AM – 10:30 AM (Hot/Cold Drinks from 7:00 AM)</p>
+                <p>• <strong>Lunch:</strong> 12:00 PM – 3:00 PM (Fresh Juice 8:00 AM – 10:00 PM)</p>
+                <p>• <strong>Dinner &amp; Tandoori:</strong> 6:00 PM – 10:00 PM (Starters up to 10:30 PM)</p>
+                <p>• <strong>Room &amp; Party Hall (@ Sreya Palace):</strong> +91 72000 88007</p>
               </div>
 
               <div className="pt-2">
                 <a
-                  href="https://maps.google.com/?q=Arunachaleswarar+Temple+Thiruvannamalai"
+                  href={MAP_DIRECTIONS_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-spr-green-forest hover:underline"
                 >
-                  <span>Open in Google Maps Application</span>
+                  <span>Get directions in Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -252,7 +258,7 @@ export default function Contact() {
             <div className="rounded-3xl overflow-hidden border border-spr-gold/40 shadow-md h-80 bg-stone-200">
               <iframe
                 title="Sri Padmavati Restaurant Location Map"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15582.464670086884!2d79.06013636977539!3d12.231267400000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bacc0f3db5e2c53%3A0x67cfafe7a26baea3!2sArulmigu%20Arunachaleswarar%20Temple!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                src={MAP_EMBED_URL}
                 className="w-full h-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

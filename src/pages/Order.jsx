@@ -16,7 +16,8 @@ import {
   AlertCircle,
   Flame,
   Info,
-  Leaf
+  Leaf,
+  Box
 } from 'lucide-react';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../data/menuData';
 import { useCart } from '../context/CartContext';
@@ -52,19 +53,16 @@ export default function Order() {
 
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterJainOnly, setFilterJainOnly] = useState(false);
   const [filterChefSpecialOnly, setFilterChefSpecialOnly] = useState(false);
   const [formErrors, setFormErrors] = useState({});
 
   // Filter items
   const filteredItems = useMemo(() => {
+    const cleanQuery = searchQuery.trim().toLowerCase().replace(/^#/, '');
+
     return MENU_ITEMS.filter((item) => {
       // Category check
       if (selectedCategory !== 'all' && item.category !== selectedCategory) {
-        return false;
-      }
-      // Jain filter
-      if (filterJainOnly && !item.isJain) {
         return false;
       }
       // Chef Special filter
@@ -72,18 +70,18 @@ export default function Order() {
         return false;
       }
       // Search query
-      if (searchQuery.trim() !== '') {
-        const query = searchQuery.toLowerCase();
-        const matchesName = item.name.toLowerCase().includes(query);
-        const matchesTamil = item.tamilName ? item.tamilName.includes(query) : false;
-        const matchesDesc = item.description.toLowerCase().includes(query);
-        if (!matchesName && !matchesTamil && !matchesDesc) {
+      if (cleanQuery !== '') {
+        const matchesName = item.name.toLowerCase().includes(cleanQuery);
+        const matchesTamil = item.tamilName ? item.tamilName.includes(cleanQuery) : false;
+        const matchesDesc = item.description ? item.description.toLowerCase().includes(cleanQuery) : false;
+        const matchesCode = item.code ? String(item.code).toLowerCase() === cleanQuery || String(item.code).toLowerCase().includes(cleanQuery) : false;
+        if (!matchesName && !matchesTamil && !matchesDesc && !matchesCode) {
           return false;
         }
       }
       return true;
     });
-  }, [selectedCategory, searchQuery, filterJainOnly, filterChefSpecialOnly]);
+  }, [selectedCategory, searchQuery, filterChefSpecialOnly]);
 
   const getItemQuantity = (id) => {
     const item = cartItems.find((i) => i.id === id);
@@ -112,33 +110,32 @@ export default function Order() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF6EE] pb-24 lg:pb-16 pt-4 sm:pt-6">
+    <div className="min-h-screen bg-[#ffffff] pb-24 lg:pb-16 pt-4 sm:pt-6">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         
-        {/* Top Header with Vibrant Pure Veg Identity */}
-        <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 sm:p-6 rounded-3xl border-2 border-emerald-500/40 shadow-xs">
+        {/* Top Header with Calm Pure Veg Identity */}
+        <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#ffffff] p-4 sm:p-6 rounded-3xl border border-[#650709]/15 shadow-app-card">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider border border-emerald-300">
-                <Leaf className="w-3 h-3 text-emerald-600" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f7eaea] text-[#650709] text-[10px] font-bold uppercase tracking-wider border border-[#650709]/15">
+                <Leaf className="w-3 h-3 text-[#650709]" />
                 <span>100% Pure Vegetarian Kitchen</span>
               </div>
             </div>
-            <h1 className="font-royal text-2xl sm:text-3xl font-bold text-stone-900">
-              Sri Padmavati Online Dining
+            <h1 className="font-royal text-2xl sm:text-3xl font-bold text-[#151815]">
+              Sri Padmavati Restaurant Online Dining
             </h1>
-            <p className="text-xs text-stone-500 mt-0.5">
+            <p className="text-xs text-[#5c5f58] mt-0.5">
               Select pure veg dishes below, configure takeaway / delivery, and confirm via WhatsApp in seconds.
             </p>
           </div>
 
           {/* Quick Notice Pill */}
-          <div className="hidden sm:flex items-center gap-3 bg-emerald-50 px-4 py-2.5 rounded-2xl border border-emerald-200 text-xs">
-            <Clock className="w-4 h-4 text-emerald-700" />
+          <div className="hidden sm:flex items-center gap-3 bg-[#ffffff] px-4 py-2.5 rounded-2xl border border-[#650709]/12 text-xs">
+            <Clock className="w-4 h-4 text-[#650709]" />
             <div>
-              <p className="font-extrabold text-emerald-950">Pure Ghee Fresh Cooking</p>
-              <p className="text-[10px] text-emerald-700">12 - 20 mins preparation</p>
+              <p className="font-bold text-[#650709]">Pure Ghee Fresh Cooking</p>
+              <p className="text-[10px] text-[#5c5f58]">12 - 20 mins preparation</p>
             </div>
           </div>
         </div>
@@ -158,7 +155,7 @@ export default function Order() {
                   placeholder="Search pure veg dosa, ghee podi idli, thali, filter kaapi, elaneer payasam..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-stone-50 rounded-2xl border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-emerald-600"
+                  className="w-full pl-10 pr-4 py-2.5 bg-stone-50 rounded-2xl border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-spr-maroon"
                 />
                 {searchQuery && (
                   <button 
@@ -173,37 +170,25 @@ export default function Order() {
               {/* Quick Filter Checkboxes */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <button
-                  onClick={() => setFilterJainOnly(!filterJainOnly)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${
-                    filterJainOnly
-                      ? 'bg-amber-200 text-amber-900 border border-amber-400 shadow-xs'
-                      : 'bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
-                  }`}
-                >
-                  <span className="w-2 h-2 rounded-full bg-amber-500" />
-                  <span>Jain Friendly (No Onion/Garlic)</span>
-                </button>
-
-                <button
                   onClick={() => setFilterChefSpecialOnly(!filterChefSpecialOnly)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-colors ${
                     filterChefSpecialOnly
-                      ? 'bg-spr-green-forest text-white shadow-xs'
-                      : 'bg-stone-50 text-stone-700 border border-stone-200 hover:bg-stone-100'
+                      ? 'bg-[#650709] text-white shadow-xs'
+                      : 'bg-[#ffffff] text-[#6d4b4d] border border-[#650709]/12 hover:bg-[#f7eaea]/40'
                   }`}
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <Sparkles className={`w-3.5 h-3.5 ${filterChefSpecialOnly ? 'text-[#f7eaea]' : 'text-[#8c6323]'}`} />
                   <span>Chef Specials</span>
                 </button>
 
-                {(filterJainOnly || filterChefSpecialOnly || searchQuery) && (
+                {(selectedCategory !== 'all' || filterChefSpecialOnly || searchQuery) && (
                   <button
                     onClick={() => {
-                      setFilterJainOnly(false);
+                      setSelectedCategory('all');
                       setFilterChefSpecialOnly(false);
                       setSearchQuery('');
                     }}
-                    className="text-xs text-emerald-700 hover:text-emerald-900 underline ml-auto font-semibold"
+                    className="text-xs text-[#650709] hover:text-[#3d0406] underline ml-auto font-semibold"
                   >
                     Reset filters
                   </button>
@@ -213,14 +198,16 @@ export default function Order() {
 
             {/* Horizontal Scrollable Categories Navigation */}
             <div className="overflow-x-auto no-scrollbar flex items-center gap-2 py-1">
-              {MENU_CATEGORIES.map((category) => (
+              {MENU_CATEGORIES.filter((cat) => cat.id !== 'all').map((category) => (
                 <button
                   key={category.id}
-                  onClick={() => setSelectedCategory(category.id)}
-                  className={`whitespace-nowrap px-4 py-2 rounded-2xl text-xs font-bold transition-all shrink-0 active-press ${
+                  onClick={() =>
+                    setSelectedCategory(selectedCategory === category.id ? 'all' : category.id)
+                  }
+                  className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 active-press ${
                     selectedCategory === category.id
-                      ? 'bg-spr-green-forest text-white shadow-md'
-                      : 'bg-white text-stone-700 border border-stone-200 hover:bg-emerald-50'
+                      ? 'bg-[#650709] text-white shadow-xs'
+                      : 'bg-[#ffffff] text-[#6d4b4d] border border-[#650709]/15 hover:bg-[#f7eaea]/50'
                   }`}
                 >
                   {category.name}
@@ -238,10 +225,9 @@ export default function Order() {
                   onClick={() => {
                     setSelectedCategory('all');
                     setSearchQuery('');
-                    setFilterJainOnly(false);
                     setFilterChefSpecialOnly(false);
                   }}
-                  className="mt-4 px-4 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold"
+                  className="mt-4 px-4 py-2 bg-spr-maroon hover:bg-spr-maroon-light text-white rounded-xl text-xs font-bold"
                 >
                   Show All Dishes
                 </button>
@@ -254,19 +240,25 @@ export default function Order() {
                   return (
                     <div
                       key={dish.id}
-                      className="bg-white rounded-3xl border border-stone-200 p-3.5 sm:p-4 shadow-app-card hover:shadow-royal transition-all duration-200 flex flex-col justify-between"
+                      onClick={() => setQuickViewItem(dish, 'photo')}
+                      className="bg-[#ffffff] rounded-3xl border border-[#650709]/12 p-3.5 sm:p-4 shadow-app-card hover:shadow-royal transition-all duration-200 flex flex-col justify-between cursor-pointer group"
                     >
                       <div className="flex gap-3">
                         {/* Food Thumbnail */}
-                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-stone-100 shrink-0 border border-emerald-100">
+                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-stone-100 shrink-0 border border-spr-sandal/30">
                           <img
                             src={dish.image}
                             alt={dish.name}
                             className="w-full h-full object-cover"
                             loading="lazy"
                           />
+                          {dish.code && (
+                            <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-extrabold bg-stone-900/90 text-spr-beige shadow-xs border border-spr-sandal/40">
+                              #{dish.code}
+                            </span>
+                          )}
                           {dish.isBestseller && (
-                            <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-amber-400 text-stone-900 shadow-xs">
+                            <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#c69b52] text-white shadow-xs">
                               Bestseller
                             </span>
                           )}
@@ -275,23 +267,22 @@ export default function Order() {
                         {/* Food Details */}
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5 mb-1">
-                            <VegBadge isJain={dish.isJain} />
+                            <VegBadge />
                             {dish.isChefSpecial && (
-                              <span className="text-[9px] font-bold text-emerald-900 bg-emerald-100 px-1.5 py-0.2 rounded border border-emerald-300">
+                              <span className="text-[9px] font-bold text-spr-maroon bg-spr-sandal/25 px-1.5 py-0.2 rounded border border-spr-sandal/35">
                                 Royal Special
                               </span>
                             )}
                           </div>
 
                           <h3 
-                            onClick={() => setQuickViewItem(dish)}
-                            className="font-royal text-sm sm:text-base font-bold text-stone-900 truncate hover:text-spr-green-forest cursor-pointer"
+                            className="font-royal text-sm sm:text-base font-bold text-[#151815] truncate group-hover:text-[#650709]"
                           >
                             {dish.name}
                           </h3>
 
                           {dish.tamilName && (
-                            <p className="text-[11px] text-spr-green-forest font-semibold truncate">
+                            <p className="text-[11px] text-spr-maroon font-semibold truncate">
                               {dish.tamilName}
                             </p>
                           )}
@@ -309,39 +300,62 @@ export default function Order() {
                       </div>
 
                       {/* Bottom Action Bar */}
-                      <div className="pt-3 mt-3 border-t border-stone-100 flex items-center justify-between text-xs">
-                        <button
-                          onClick={() => setQuickViewItem(dish)}
-                          className="text-[11px] text-stone-500 hover:text-emerald-800 underline font-medium"
-                        >
-                          View Details & Notes
-                        </button>
+                      <div className="pt-3 mt-3 border-t border-[#650709]/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setQuickViewItem(dish, 'photo');
+                            }}
+                            className="text-[11px] text-[#5c5f58] hover:text-[#650709] underline font-medium"
+                          >
+                            Details
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setQuickViewItem(dish, '3d');
+                            }}
+                            className="inline-flex items-center gap-1 text-[11px] text-[#650709] hover:text-[#3d0406] font-semibold px-2.5 py-1 rounded-full bg-[#ffffff] border border-[#650709]/15"
+                          >
+                            <Box className="w-3 h-3 text-[#8c6323]" />
+                            <span>3D View</span>
+                          </button>
+                        </div>
 
                         {qty > 0 ? (
-                          <div className="flex items-center gap-2 bg-emerald-50 rounded-xl p-1 border border-emerald-300">
+                          <div
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center gap-2 bg-[#f7eaea]/50 rounded-full p-1 border border-[#650709]/15"
+                          >
                             <button
                               onClick={() => updateQuantity(dish.id, qty - 1)}
-                              className="w-7 h-7 rounded-lg bg-white flex items-center justify-center text-stone-800 shadow-xs"
+                              className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#151815] shadow-xs"
                             >
                               <Minus className="w-3.5 h-3.5" />
                             </button>
-                            <span className="w-6 text-center text-xs font-extrabold text-emerald-950">
+                            <span className="w-6 text-center text-xs font-extrabold text-[#650709]">
                               {qty}
                             </span>
                             <button
                               onClick={() => updateQuantity(dish.id, qty + 1)}
-                              className="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shadow-xs"
+                              className="w-7 h-7 rounded-full bg-[#650709] text-white flex items-center justify-center shadow-xs"
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         ) : (
                           <button
-                            onClick={() => addToCart(dish, 1)}
-                            className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs flex items-center gap-1.5 transition-all active-press shadow-xs"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              addToCart(dish, 1);
+                            }}
+                            className="px-4 py-1.5 rounded-full bg-[#650709] hover:bg-[#3d0406] text-white font-semibold text-xs flex items-center gap-1.5 transition-all active-press shadow-xs"
                           >
                             <Plus className="w-3.5 h-3.5" />
-                            <span>Add to Plate</span>
+                            <span>Add</span>
                           </button>
                         )}
                       </div>
@@ -357,25 +371,25 @@ export default function Order() {
           <div className="lg:col-span-5 xl:col-span-4 sticky top-24 space-y-4">
             
             {/* Main Cart Card */}
-            <div className="bg-white rounded-3xl border-2 border-emerald-600/30 shadow-royal overflow-hidden">
+            <div className="bg-white rounded-3xl border-2 border-spr-sandal/40 shadow-royal overflow-hidden">
               {/* Header */}
-              <div className="p-4 sm:p-5 bg-emerald-50/70 border-b border-emerald-200 flex items-center justify-between">
+              <div className="p-4 sm:p-5 bg-spr-beige/25 border-b border-spr-sandal/30 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-spr-green-forest text-white flex items-center justify-center">
-                    <ShoppingBag className="w-5 h-5" />
+                  <div className="w-9 h-9 rounded-xl bg-spr-maroon text-white flex items-center justify-center">
+                    <ShoppingBag className="w-5 h-5 text-spr-sandal" />
                   </div>
                   <div>
                     <h2 className="font-royal text-base sm:text-lg font-bold text-stone-900">
                       Your Royal Cart
                     </h2>
-                    <p className="text-[11px] text-emerald-800 font-semibold">
+                    <p className="text-[11px] text-spr-maroon font-semibold">
                       {totalItemsCount} {totalItemsCount === 1 ? 'dish' : 'dishes'} in order
                     </p>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <span className="font-royal text-lg font-bold text-spr-green-forest block">
+                  <span className="font-royal text-lg font-bold text-spr-maroon block">
                     ₹{grandTotal}
                   </span>
                 </div>
@@ -450,7 +464,7 @@ export default function Order() {
                           <span className="w-4 text-center text-xs font-extrabold">{item.quantity}</span>
                           <button
                             onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                            className="w-5 h-5 rounded bg-emerald-700 text-white flex items-center justify-center"
+                            className="w-5 h-5 rounded bg-spr-maroon text-white flex items-center justify-center hover:bg-spr-maroon-light"
                           >
                             <Plus className="w-2.5 h-2.5" />
                           </button>
@@ -475,7 +489,7 @@ export default function Order() {
                       placeholder="Your Name *"
                       value={customerDetails.name}
                       onChange={(e) => setCustomerDetails({ ...customerDetails, name: e.target.value })}
-                      className={`w-full px-3 py-2 bg-white rounded-xl border ${formErrors.name ? 'border-red-400' : 'border-stone-200'} focus:outline-none focus:border-emerald-600`}
+                      className={`w-full px-3 py-2 bg-white rounded-xl border ${formErrors.name ? 'border-red-400' : 'border-stone-200'} focus:outline-none focus:border-spr-maroon`}
                     />
                     {formErrors.name && <p className="text-[10px] text-red-500 mt-0.5">{formErrors.name}</p>}
                   </div>
@@ -486,7 +500,7 @@ export default function Order() {
                       placeholder="WhatsApp Mobile Number *"
                       value={customerDetails.phone}
                       onChange={(e) => setCustomerDetails({ ...customerDetails, phone: e.target.value })}
-                      className={`w-full px-3 py-2 bg-white rounded-xl border ${formErrors.phone ? 'border-red-400' : 'border-stone-200'} focus:outline-none focus:border-emerald-600`}
+                      className={`w-full px-3 py-2 bg-white rounded-xl border ${formErrors.phone ? 'border-red-400' : 'border-stone-200'} focus:outline-none focus:border-spr-maroon`}
                     />
                     {formErrors.phone && <p className="text-[10px] text-red-500 mt-0.5">{formErrors.phone}</p>}
                   </div>
@@ -497,7 +511,7 @@ export default function Order() {
                       placeholder="Table Number (e.g. Table #8 or Seated inside)"
                       value={customerDetails.tableNumber}
                       onChange={(e) => setCustomerDetails({ ...customerDetails, tableNumber: e.target.value })}
-                      className="w-full px-3 py-2 bg-white rounded-xl border border-stone-200 focus:outline-none focus:border-emerald-600"
+                      className="w-full px-3 py-2 bg-white rounded-xl border border-stone-200 focus:outline-none focus:border-spr-maroon"
                     />
                   )}
 
@@ -508,7 +522,7 @@ export default function Order() {
                         placeholder="Street Address in Thiruvannamalai *"
                         value={customerDetails.address}
                         onChange={(e) => setCustomerDetails({ ...customerDetails, address: e.target.value })}
-                        className={`w-full px-3 py-2 bg-white rounded-xl border ${formErrors.address ? 'border-red-400' : 'border-stone-200'} focus:outline-none focus:border-emerald-600`}
+                        className={`w-full px-3 py-2 bg-white rounded-xl border ${formErrors.address ? 'border-red-400' : 'border-stone-200'} focus:outline-none focus:border-spr-maroon`}
                       />
                       {formErrors.address && <p className="text-[10px] text-red-500 mt-0.5">{formErrors.address}</p>}
                     </div>
@@ -518,7 +532,7 @@ export default function Order() {
                     <select
                       value={customerDetails.pickupTime}
                       onChange={(e) => setCustomerDetails({ ...customerDetails, pickupTime: e.target.value })}
-                      className="w-full px-3 py-2 bg-white rounded-xl border border-stone-200 focus:outline-none focus:border-emerald-600"
+                      className="w-full px-3 py-2 bg-white rounded-xl border border-stone-200 focus:outline-none focus:border-spr-maroon"
                     >
                       <option value="ASAP (15-20 mins)">Pickup ASAP (15-20 mins)</option>
                       <option value="In 30 mins">Pickup in 30 mins</option>
@@ -530,7 +544,7 @@ export default function Order() {
                   {/* Coupon Code */}
                   <div className="pt-1">
                     {appliedCoupon ? (
-                      <div className="bg-emerald-50 text-emerald-800 border border-emerald-300 px-3 py-1.5 rounded-xl flex items-center justify-between text-xs">
+                      <div className="bg-spr-beige/30 text-spr-maroon border border-spr-sandal/40 px-3 py-1.5 rounded-xl flex items-center justify-between text-xs">
                         <span>Applied: <strong>{appliedCoupon.code}</strong></span>
                         <button onClick={removeCoupon} className="text-red-500 hover:text-red-700 text-[11px] font-bold">Remove</button>
                       </div>
@@ -545,7 +559,7 @@ export default function Order() {
                         />
                         <button
                           onClick={() => applyCoupon(couponCode)}
-                          className="px-3 py-1.5 bg-emerald-800 text-white rounded-xl text-xs font-bold"
+                          className="px-3 py-1.5 bg-spr-maroon hover:bg-spr-maroon-light text-white rounded-xl text-xs font-bold transition-colors"
                         >
                           Apply
                         </button>
@@ -569,7 +583,7 @@ export default function Order() {
                     {orderType === 'delivery' && (
                       <div className="flex justify-between">
                         <span>Delivery</span>
-                        <span>{deliveryFee === 0 ? <strong className="text-emerald-700">FREE</strong> : `₹${deliveryFee}`}</span>
+                        <span>{deliveryFee === 0 ? <strong className="text-spr-maroon">FREE</strong> : `₹${deliveryFee}`}</span>
                       </div>
                     )}
                     <div className="flex justify-between">
@@ -577,23 +591,23 @@ export default function Order() {
                       <span>₹{gst}</span>
                     </div>
                     {discountAmount > 0 && (
-                      <div className="flex justify-between text-emerald-700 font-extrabold">
+                      <div className="flex justify-between text-[#650709] font-extrabold">
                         <span>Discount</span>
                         <span>-₹{discountAmount}</span>
                       </div>
                     )}
                     <div className="pt-1.5 border-t border-stone-200 flex justify-between font-bold text-sm text-stone-900">
                       <span>Total Amount</span>
-                      <span className="text-emerald-800 font-extrabold text-base">₹{grandTotal}</span>
+                      <span className="text-spr-maroon font-extrabold text-base">₹{grandTotal}</span>
                     </div>
                   </div>
 
                   {/* WhatsApp Checkout Button */}
                   <button
                     onClick={handleCheckout}
-                    className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg hover:shadow-veg-glow transition-all active:scale-[0.98]"
+                    className="w-full py-3.5 px-4 rounded-full bg-[#650709] hover:bg-[#3d0406] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]"
                   >
-                    <span>Proceed & Send via WhatsApp</span>
+                    <span>Proceed &amp; Send via WhatsApp</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <p className="text-[10px] text-center text-stone-400">
@@ -615,21 +629,21 @@ export default function Order() {
         <div className="lg:hidden fixed bottom-16 left-3 right-3 z-30 animate-fade-in">
           <div 
             onClick={openCart}
-            className="bg-emerald-700 text-white p-3.5 rounded-2xl shadow-veg-glow flex items-center justify-between cursor-pointer border border-emerald-400 active:scale-98 transition-transform"
+            className="bg-spr-maroon text-white p-3.5 rounded-2xl shadow-royal-lg flex items-center justify-between cursor-pointer border border-spr-sandal/40 active:scale-98 transition-transform"
           >
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-white text-emerald-800 flex items-center justify-center font-extrabold text-xs">
+              <div className="w-8 h-8 rounded-xl bg-spr-sandal text-stone-950 flex items-center justify-center font-extrabold text-xs">
                 {totalItemsCount}
               </div>
               <div>
                 <p className="text-xs font-extrabold leading-tight">View Order Summary</p>
-                <p className="text-[10px] text-emerald-100">₹{grandTotal} • {orderType}</p>
+                <p className="text-[10px] text-spr-beige">₹{grandTotal} • {orderType}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 text-xs font-extrabold text-white">
               <span>Checkout</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-spr-sandal" />
             </div>
           </div>
         </div>

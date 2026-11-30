@@ -1,7 +1,51 @@
 # Sri Padmavati Restaurant (SPR) - Royal Vegetarian Dining
 ### Location: Thiruvannamalai, Tamil Nadu (Near Arunachaleswara Temple)
 
+Brand palette: logo maroon `#650709` (deep `#3d0406`) on predominantly white surfaces, with the existing gold kept as a secondary accent. Palette tokens are in `tailwind.config.js` and `src/index.css`.
+
 A modern, responsive, light-themed royal vegetarian restaurant web application built according to the **Sri Padmavati Restaurant Website Development Plan** and optimized for **Mobile Devices (App layout), Tablets, Laptops, Desktops, and All Browsers**.
+
+---
+
+## ⭐ Google Reviews
+
+The `/reviews` page displays **real Google reviews only**. It loads them from the Google Places
+API (New) for Sri Padmavati Restaurant; invented testimonials are never shown.
+
+1. Copy `.env.example` to `.env`.
+2. Enable **Places API (New)** in Google Cloud Console and create an API key.
+3. Set `VITE_GOOGLE_PLACES_API_KEY=your_key` in `.env` (optionally also
+   `VITE_GOOGLE_PLACE_ID` to pin the exact listing).
+4. Restrict the key to this site's HTTP referrers before deploying.
+
+Without a key the page shows a direct "Read Google Reviews" link to the restaurant's Google Maps
+listing instead of fabricated reviews. The navigation bar is sticky on all pages and auto-hides on
+scroll down / reappears on scroll up.
+
+---
+
+## 🧊 Procedural 3D Dishes (img2threejs)
+
+Three signature dishes have code-only procedural Three.js models generated with the
+[img2threejs](https://github.com/img2threejs/img2threejs) skill (`v2.0.1`, installed for OpenCode at
+`~/.config/opencode/skills/img2threejs`):
+
+- Medhu Vadai
+- Ghee Roast Dosa / Ghee Dosai
+- Biryani dishes
+
+Generated factories live in `src/generated/` and are rendered by
+`src/components/Img2ThreeDishViewer.jsx`, which is lazy-loaded from the menu's 3D quick view.
+Other dishes keep the existing WebGL viewer in `src/components/Dish3DViewer.jsx`.
+
+The models are **stylized approximations**, not photo-matched reconstructions: a vision-capable
+model was not available to complete img2threejs's reference/screenshot fidelity gates. The
+reproducible specs, PBR evidence, state files and screenshots are in `.img2threejs/`. Rebuild a
+model with:
+
+```bash
+bash .img2threejs/build_dish.sh dosa      # or medu-vada / biryani
+```
 
 ---
 

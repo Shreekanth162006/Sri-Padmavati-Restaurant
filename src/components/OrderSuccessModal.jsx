@@ -39,12 +39,12 @@ export default function OrderSuccessModal() {
             <X className="w-5 h-5" />
           </button>
 
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner">
+          <div className="w-16 h-16 rounded-full bg-[#f7eaea] text-[#650709] flex items-center justify-center mx-auto shadow-inner">
             <CheckCircle2 className="w-10 h-10 stroke-[2.2]" />
           </div>
 
           <div>
-            <span className="text-[10px] uppercase font-bold tracking-widest text-spr-gold-royal bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-[#7a5620] bg-[#f3ebd8] px-2.5 py-1 rounded-full border border-[#c69b52]/35">
               WhatsApp Order Dispatched
             </span>
             <h3 className="font-royal text-2xl font-bold text-stone-900 mt-2">
@@ -56,8 +56,8 @@ export default function OrderSuccessModal() {
           </div>
 
           {/* Quick Summary Card */}
-          <div className="bg-spr-sand/40 p-4 rounded-2xl border border-spr-gold/30 text-left text-xs space-y-2">
-            <div className="flex justify-between font-bold text-stone-800 pb-1.5 border-b border-spr-gold/20">
+          <div className="bg-[#ffffff] p-4 rounded-2xl border border-[#650709]/12 text-left text-xs space-y-2">
+            <div className="flex justify-between font-bold text-stone-800 pb-1.5 border-b border-[#650709]/10">
               <span>{lastOrderData.items.length} items ordered</span>
               <span className="text-spr-green-forest">Total: ₹{lastOrderData.grandTotal}</span>
             </div>
@@ -68,8 +68,8 @@ export default function OrderSuccessModal() {
             </div>
           </div>
 
-          <div className="bg-amber-50 p-3 rounded-xl border border-amber-200 text-left text-[11px] text-amber-900 leading-relaxed">
-            💡 <strong>Next Step:</strong> Simply press <em>"Send"</em> in the WhatsApp conversation window. Our manager will reply with your exact preparation time and live updates!
+          <div className="bg-[#f3ebd8]/70 p-3 rounded-xl border border-[#c69b52]/35 text-left text-[11px] text-[#5a4018] leading-relaxed">
+            <strong>Next Step:</strong> Simply press <em>"Send"</em> in the WhatsApp conversation window. Our manager will reply with your exact preparation time and live updates!
           </div>
 
           <div className="flex flex-col gap-2 pt-2">
@@ -77,7 +77,7 @@ export default function OrderSuccessModal() {
               href={`https://wa.me/${WHATSAPP_PHONE}`}
               target="_blank"
               rel="noreferrer"
-              className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md"
+              className="w-full py-3 px-4 bg-[#650709] hover:bg-[#3d0406] text-white rounded-full text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-colors"
             >
               <MessageCircle className="w-4 h-4 fill-current" />
               <span>Re-open WhatsApp Chat</span>

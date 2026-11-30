@@ -18,7 +18,6 @@ import Reviews from './pages/Reviews';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
 
-// Scroll to top on every route transition
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -26,7 +25,7 @@ function ScrollToTop() {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: 'instant'
+      behavior: 'instant',
     });
   }, [pathname]);
 
@@ -35,13 +34,12 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <div className="flex flex-col min-h-screen relative font-sans selection:bg-spr-gold selection:text-spr-green-forest">
+    <div className="site flex flex-col min-h-screen relative font-sans selection:bg-[#f7eaea] selection:text-[#650709]">
       <ScrollToTop />
-      
-      {/* Navigation Header */}
-      <Navbar />
 
-      {/* Main Page Body */}
+      {/* Sticky navigation on every page; hides on scroll down and reappears on scroll up. */}
+      <Navbar stickyBar />
+
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -56,13 +54,8 @@ export default function App() {
         </Routes>
       </main>
 
-      {/* Footer */}
       <Footer />
-
-      {/* Mobile App Bottom Tab Bar (App-like feel for mobile) */}
       <MobileBottomNav />
-
-      {/* Floating Concierge & Order Hotlines */}
       <FloatingWhatsApp />
 
       {/* Global Modals & Drawers */}

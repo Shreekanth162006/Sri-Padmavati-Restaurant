@@ -193,11 +193,21 @@ export default function CartDrawer() {
                     
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5 mb-0.5">
-                        <VegBadge isJain={item.isJain} />
+                        <VegBadge />
+                        {item.code && (
+                          <span className="text-[9px] font-mono font-bold bg-stone-100 text-stone-700 px-1 py-0.2 rounded border border-stone-200 shrink-0">
+                            #{item.code}
+                          </span>
+                        )}
                         <h5 className="text-xs font-bold text-stone-800 truncate">
                           {item.name}
                         </h5>
                       </div>
+                      {item.tamilName && (
+                        <p className="text-[10px] text-spr-green-forest font-semibold truncate mb-0.5">
+                          {item.tamilName}
+                        </p>
+                      )}
                       <p className="text-[11px] text-stone-500 font-medium">
                         ₹{item.price} each
                       </p>
@@ -246,12 +256,12 @@ export default function CartDrawer() {
                 </div>
 
                 {appliedCoupon ? (
-                  <div className="bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-2 rounded-xl text-xs flex items-center justify-between">
+                  <div className="bg-[#f7eaea]/50 text-[#650709] border border-[#650709]/20 px-3 py-2 rounded-xl text-xs flex items-center justify-between">
                     <div>
                       <span className="font-bold">{appliedCoupon.code}</span>
-                      <p className="text-[11px] text-emerald-700">{appliedCoupon.description}</p>
+                      <p className="text-[11px] text-[#6d4b4d]">{appliedCoupon.description}</p>
                     </div>
-                    <Check className="w-4 h-4 text-emerald-600" />
+                    <Check className="w-4 h-4 text-[#650709]" />
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
@@ -381,7 +391,7 @@ export default function CartDrawer() {
                 {orderType === 'delivery' && (
                   <div className="flex justify-between text-stone-600">
                     <span>Delivery Charge</span>
-                    <span>{deliveryFee === 0 ? <span className="text-emerald-600 font-bold">FREE</span> : `₹${deliveryFee}`}</span>
+                    <span>{deliveryFee === 0 ? <span className="text-[#650709] font-bold">FREE</span> : `₹${deliveryFee}`}</span>
                   </div>
                 )}
 
@@ -391,7 +401,7 @@ export default function CartDrawer() {
                 </div>
 
                 {discountAmount > 0 && (
-                  <div className="flex justify-between text-emerald-600 font-bold">
+                  <div className="flex justify-between text-[#650709] font-bold">
                     <span>Discount</span>
                     <span>-₹{discountAmount}</span>
                   </div>
@@ -415,7 +425,7 @@ export default function CartDrawer() {
 
               <button
                 onClick={handleCheckout}
-                className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all active:scale-[0.98]"
+                className="w-full py-3.5 px-4 rounded-full bg-[#650709] hover:bg-[#3d0406] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-[0.98]"
               >
                 <span>Send Order via WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />

@@ -2,7 +2,8 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const CartContext = createContext();
 
-export const WHATSAPP_PHONE = '919443215678'; // Official SPR WhatsApp Business Hotline
+export const WHATSAPP_PHONE = '917550255256'; // Official Sri Padmavati Restaurant Orders Hotline (+91 75502 55256)
+export const HOTEL_RESERVATION_PHONE = '917200088007'; // Sreya Palace Room & Party Hall Booking (+91 72000 88007)
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {
@@ -30,8 +31,16 @@ export function CartProvider({ children }) {
   const [couponError, setCouponError] = useState('');
 
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [quickViewItem, setQuickViewItem] = useState(null);
+  const [quickViewItem, setQuickViewItemState] = useState(null);
+  const [quickViewMode, setQuickViewMode] = useState('photo');
   const [isTableModalOpen, setIsTableModalOpen] = useState(false);
+
+  const setQuickViewItem = (item, mode = 'photo') => {
+    if (item) {
+      setQuickViewMode(mode);
+    }
+    setQuickViewItemState(item);
+  };
   const [orderSuccessModal, setOrderSuccessModal] = useState(false);
   const [lastOrderData, setLastOrderData] = useState(null);
 
@@ -147,7 +156,9 @@ export function CartProvider({ children }) {
 
     msg += `\n*🍽️ ORDERED DISHES:*\n`;
     cartItems.forEach((item, index) => {
-      msg += `${index + 1}. *${item.name}* (x${item.quantity}) - ₹${item.price * item.quantity}\n`;
+      const codeStr = item.code ? `[#${item.code}] ` : '';
+      const tamilStr = item.tamilName ? ` (${item.tamilName})` : '';
+      msg += `${index + 1}. *${codeStr}${item.name}*${tamilStr} (x${item.quantity}) - ₹${item.price * item.quantity}\n`;
       if (item.note) {
         msg += `   └ Note: ${item.note}\n`;
       }
@@ -217,6 +228,8 @@ export function CartProvider({ children }) {
         closeCart: () => setIsCartOpen(false),
         quickViewItem,
         setQuickViewItem,
+        quickViewMode,
+        setQuickViewMode,
         isTableModalOpen,
         setIsTableModalOpen,
         orderSuccessModal,

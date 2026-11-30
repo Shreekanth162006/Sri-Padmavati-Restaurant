@@ -1,231 +1,217 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { 
-  ShoppingBag, 
-  Phone, 
-  Menu as MenuIcon, 
-  X, 
-  MapPin, 
-  Clock, 
-  Sparkles, 
-  CalendarCheck,
-  ChevronRight,
-  Leaf
-} from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Menu as MenuIcon, X, ChevronRight, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import VegBadge from './VegBadge';
 
-export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export function BrandLogo({ light = false }) {
+  return (
+    <Link to="/" className="inline-flex items-center shrink-0" data-testid="restaurant-logo-link">
+      <img
+        src="/images/Logo/logo-transparent.png"
+        alt="Sri Padmavati Restaurant"
+        className={`w-auto object-contain transition-transform hover:scale-[1.02] ${
+          light ? 'h-10 sm:h-11 brightness-0 invert' : 'h-8 sm:h-10 lg:h-11'
+        }`}
+      />
+    </Link>
+  );
+}
+
+export default function Navbar({ stickyBar = false }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const { totalItemsCount, openCart, setIsTableModalOpen } = useCart();
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setMobileOpen(false);
+    setHidden(false);
   }, [location.pathname]);
+
+  // Hide the bar while scrolling down, reveal it on the first upward scroll.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const delta = y - lastY;
+        setHidden((current) => {
+          if (mobileOpen || y < 80) return false;
+          if (delta > 6) return true;
+          if (delta < -6) return false;
+          return current;
+        });
+        lastY = y;
+        ticking = false;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [mobileOpen]);
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
     { name: 'Menu', path: '/menu' },
-    { name: 'Girivalam', path: '/girivalam', highlight: true },
+    { name: 'Our Story', path: '/about' },
+    { name: 'Specialities', path: '/girivalam' },
     { name: 'Gallery', path: '/gallery' },
     { name: 'Reviews', path: '/reviews' },
     { name: 'Contact', path: '/contact' },
   ];
 
-  const isActive = (path) => {
-    if (path === '/' && location.pathname === '/') return true;
-    if (path !== '/' && location.pathname.startsWith(path)) return true;
-    return false;
+  const isActive = (path) =>
+    path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+
+  const handleBookTable = () => {
+    setMobileOpen(false);
+    if (location.pathname === '/') {
+      const el = document.getElementById('reservation');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    setIsTableModalOpen(true);
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full transition-all duration-200">
-      {/* Top Banner with Vibrant Veg Green & Gold */}
-      <div className="bg-gradient-to-r from-[#133E18] via-[#1B5E20] to-[#133E18] text-white text-xs py-1.5 px-4 shadow-xs border-b border-emerald-800/60">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3 text-[11px] md:text-xs">
-            <span className="flex items-center gap-1.5 font-bold text-emerald-200">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              <span>100% Pure Sattvic Vegetarian</span>
-            </span>
-            <span className="hidden sm:inline text-white/40">•</span>
-            <span className="hidden sm:flex items-center gap-1 text-spr-sand font-medium">
-              <MapPin className="w-3.5 h-3.5 text-amber-300" />
-              <span>Thiruvannamalai (350m to Raja Gopuram)</span>
-            </span>
-          </div>
+    <header
+      className={`${
+        stickyBar
+          ? 'sticky top-0 z-30 w-full bg-[#ffffff]/95 backdrop-blur-md border-b border-[#650709]/10'
+          : 'relative z-30 w-full pt-3 sm:pt-5'
+      } transition-transform duration-300 ease-out ${hidden ? '-translate-y-full' : 'translate-y-0'}`}
+      data-testid="site-navigation"
+    >
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <nav className="flex items-center justify-between gap-3 h-14 sm:h-16 lg:grid lg:grid-cols-[auto_1fr_auto] lg:gap-6">
+          {/* Left: Transparent Brand Logo */}
+          <BrandLogo />
 
-          <div className="flex items-center gap-3">
-            <span className="hidden md:flex items-center gap-1 text-amber-200 text-[11px]">
-              <Clock className="w-3.5 h-3.5 text-amber-300" />
-              <span>6:30 AM – 10:30 PM Daily</span>
-            </span>
-            <a 
-              href="tel:+919443215678" 
-              className="flex items-center gap-1 bg-white/10 hover:bg-white/20 px-2.5 py-0.5 rounded-lg text-white font-bold transition-colors text-xs"
-            >
-              <Phone className="w-3 h-3 text-amber-300" />
-              <span>+91 94432 15678</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Navigation Bar - Perfectly Aligned for Laptop & All Screens */}
-      <nav 
-        className={`w-full transition-all duration-200 border-b bg-white/98 backdrop-blur-md ${
-          isScrolled 
-            ? 'shadow-md border-emerald-600/20 py-2' 
-            : 'border-spr-sand py-2.5 sm:py-3'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-11 sm:h-12">
-            
-            {/* Logo Group */}
-            <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-spr-green-forest border-2 border-spr-gold flex items-center justify-center text-spr-gold shadow-md group-hover:scale-105 transition-transform">
-                <span className="font-royal text-xl sm:text-2xl font-extrabold tracking-tight">SP</span>
-              </div>
-              <div className="flex flex-col justify-center">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-royal text-lg sm:text-xl xl:text-2xl font-extrabold tracking-wide text-spr-green-forest leading-none whitespace-nowrap">
-                    Sri Padmavati
-                  </span>
-                  <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-400 shadow-2xs">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                    <span className="text-[9px] uppercase font-black tracking-wider">
-                      Pure Veg
-                    </span>
-                  </div>
-                </div>
-                <p className="text-[10px] text-stone-500 tracking-wider uppercase font-semibold mt-0.5">
-                  Royal Dining • Thiruvannamalai
-                </p>
-              </div>
-            </Link>
-
-            {/* Desktop Navigation Links - Centered, Compact & Perfectly Aligned */}
-            <div className="hidden lg:flex items-center gap-1 xl:gap-1.5 mx-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={`px-2.5 xl:px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-bold tracking-tight transition-all whitespace-nowrap ${
-                    isActive(link.path)
-                      ? 'text-white bg-spr-green-forest shadow-xs'
-                      : 'text-stone-700 hover:text-spr-green-forest hover:bg-emerald-50'
-                  } ${link.highlight && !isActive(link.path) ? 'text-emerald-900 bg-emerald-50 border border-emerald-300' : ''}`}
-                >
-                  {link.highlight && <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1 animate-pulse"></span>}
-                  {link.name}
-                </Link>
-              ))}
-            </div>
-
-            {/* Right Action Buttons - Vertically Centered & Balanced */}
-            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-              {/* Table Booking Modal Trigger */}
-              <button
-                onClick={() => setIsTableModalOpen(true)}
-                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold text-spr-green-forest bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition-colors shadow-xs active-press whitespace-nowrap"
-              >
-                <CalendarCheck className="w-3.5 h-3.5 text-emerald-700" />
-                <span>Reserve Table</span>
-              </button>
-
-              {/* Dedicated Order Online Route CTA */}
+          {/* Center: Desktop Nav Links */}
+          <div className="hidden lg:flex items-center justify-center gap-5 xl:gap-8">
+            {navLinks.map((link) => (
               <Link
-                to="/order"
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-spr-green-forest hover:bg-spr-green-dark shadow-md hover:shadow-veg-glow transition-all active-press whitespace-nowrap"
+                key={link.path}
+                to={link.path}
+                className={`text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap transition-colors ${
+                  isActive(link.path)
+                    ? 'text-[#650709] underline underline-offset-4 decoration-[#c69b52]'
+                    : 'text-[#6d4b4d] hover:text-[#650709]'
+                }`}
+                data-testid={`nav-${link.name.toLowerCase().replace(/\s+/g, '-')}-link`}
               >
-                <ShoppingBag className="w-4 h-4 text-spr-sand" />
-                <span>Order Online</span>
+                {link.name}
               </Link>
+            ))}
+          </div>
 
-              {/* Cart Drawer Trigger Button */}
+          {/* Right: Desktop Actions */}
+          <div className="hidden lg:flex items-center justify-end gap-2.5 shrink-0">
+            {totalItemsCount > 0 && (
               <button
                 onClick={openCart}
-                aria-label="View Shopping Cart"
-                className="relative p-2 sm:p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-stone-800 transition-colors shadow-xs active-press flex items-center justify-center"
+                aria-label="Open Cart"
+                className="relative w-10 h-10 rounded-full border border-[#650709]/25 text-[#650709] hover:bg-[#650709] hover:text-white transition-colors flex items-center justify-center shrink-0"
               >
-                <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 text-spr-green-forest" />
-                {totalItemsCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-emerald-600 text-white text-[10px] font-extrabold w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center border-2 border-white shadow-xs animate-bounce">
-                    {totalItemsCount}
-                  </span>
-                )}
+                <ShoppingBag size={16} />
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#c69b52] text-white text-[10px] font-bold flex items-center justify-center">
+                  {totalItemsCount}
+                </span>
               </button>
-
-              {/* Mobile Hamburger Toggle */}
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle navigation menu"
-                className="lg:hidden p-2 rounded-xl text-stone-700 hover:text-spr-green-forest hover:bg-emerald-50 transition-colors"
-              >
-                {mobileMenuOpen ? <X className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
-              </button>
-            </div>
-
+            )}
+            <button
+              className="outline-btn whitespace-nowrap"
+              data-testid="order-online-button"
+              onClick={() => navigate('/order')}
+            >
+              Order Online
+            </button>
+            <button
+              className="green-btn whitespace-nowrap"
+              data-testid="nav-book-table-button"
+              onClick={handleBookTable}
+            >
+              Book a Table
+            </button>
           </div>
-        </div>
 
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-stone-200 px-4 pt-3 pb-6 shadow-xl animate-fade-in">
-            <div className="flex flex-col space-y-1.5">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-extrabold ${
-                    isActive(link.path)
-                      ? 'bg-spr-green-forest text-white'
-                      : 'text-stone-700 hover:bg-emerald-50'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    {link.highlight && <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>}
-                    <span>{link.name}</span>
-                  </div>
-                  <ChevronRight className={`w-4 h-4 ${isActive(link.path) ? 'text-white' : 'text-stone-400'}`} />
-                </Link>
-              ))}
+          {/* Right: Mobile & Tablet Actions (<1024px) */}
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
+            {totalItemsCount > 0 && (
+              <button
+                onClick={openCart}
+                aria-label="Open Cart"
+                className="relative w-9 h-9 rounded-full border border-[#650709]/25 text-[#650709] flex items-center justify-center shrink-0"
+              >
+                <ShoppingBag size={15} />
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#c69b52] text-white text-[10px] font-bold flex items-center justify-center">
+                  {totalItemsCount}
+                </span>
+              </button>
+            )}
+            <button
+              className="outline-btn !py-2 !px-3.5 !text-xs whitespace-nowrap"
+              data-testid="mobile-order-button"
+              onClick={() => navigate('/order')}
+            >
+              Order
+            </button>
+            <button
+              className="w-9 h-9 rounded-full border border-[#650709]/20 text-[#650709] flex items-center justify-center shrink-0 hover:bg-[#650709]/5 transition-colors"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              data-testid="mobile-menu-toggle"
+              onClick={() => setMobileOpen((prev) => !prev)}
+            >
+              {mobileOpen ? <X size={18} /> : <MenuIcon size={18} />}
+            </button>
+          </div>
+        </nav>
 
-              <div className="pt-3 border-t border-stone-100 flex flex-col gap-2">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setIsTableModalOpen(true);
-                  }}
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-spr-green-forest bg-emerald-50 border border-emerald-300 flex items-center justify-center gap-2"
-                >
-                  <CalendarCheck className="w-4 h-4 text-emerald-700" />
-                  <span>Reserve Table / QR Menu</span>
-                </button>
-                <Link
-                  to="/order"
-                  className="w-full py-2.5 px-4 rounded-xl text-xs font-extrabold text-white bg-spr-green-forest flex items-center justify-center gap-2 shadow-sm"
-                >
-                  <ShoppingBag className="w-4 h-4 text-spr-sand" />
-                  <span>Start Food Order (/order)</span>
-                </Link>
-              </div>
-            </div>
+        {/* Mobile / Tablet Dropdown Drawer */}
+        {mobileOpen && (
+          <div
+            className="lg:hidden absolute left-4 right-4 top-[calc(100%+8px)] bg-[#ffffff] rounded-2xl border border-[#650709]/15 shadow-royal-lg p-3.5 flex flex-col gap-1 z-40 animate-fade-in"
+            data-testid="mobile-navigation-drawer"
+          >
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center justify-between px-3 py-3 text-sm font-semibold border-b border-[#650709]/10 ${
+                  isActive(link.path) ? 'text-[#3d0406] bg-[#f7eaea]/35 rounded-lg' : 'text-[#650709]'
+                }`}
+                data-testid={`mobile-nav-${link.name.toLowerCase().replace(/\s+/g, '-')}-link`}
+              >
+                <span>{link.name}</span>
+                <ChevronRight size={16} />
+              </Link>
+            ))}
+            <button
+              className="green-btn w-full mt-2"
+              data-testid="mobile-book-table-button"
+              onClick={handleBookTable}
+            >
+              Book a Table
+            </button>
           </div>
         )}
-      </nav>
+      </div>
     </header>
   );
 }

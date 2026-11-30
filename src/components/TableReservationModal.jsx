@@ -105,7 +105,7 @@ export default function TableReservationModal() {
                   Reservation Request Sent!
                 </h4>
                 <p className="text-xs text-stone-600 max-w-sm mx-auto">
-                  Your table request has been forwarded to the Sri Padmavati front desk. We look forward to serving you a royal meal!
+                  Your table request has been forwarded to the Sri Padmavati Restaurant front desk. We look forward to serving you a royal meal!
                 </p>
                 <button
                   onClick={() => {
@@ -229,7 +229,7 @@ export default function TableReservationModal() {
                   SPR Smart Table QR Ordering
                 </h4>
                 <p className="text-xs text-stone-600 max-w-xs mx-auto mt-1">
-                  When seated at any Sri Padmavati table, scan the brass QR code with your mobile camera to view live menu and order directly to your table!
+                  When seated at any Sri Padmavati Restaurant table, scan the brass QR code with your mobile camera to view live menu and order directly to your table!
                 </p>
               </div>
 
